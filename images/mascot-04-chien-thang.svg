@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#185C43"/>
+      <stop offset="100%" stop-color="#0D3A2A"/>
+    </radialGradient>
+    <linearGradient id="furGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D98A48"/>
+      <stop offset="100%" stop-color="#B5652B"/>
+    </linearGradient>
+    <linearGradient id="hatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="55%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="256" cy="256" r="244"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="#0B3325"/>
+  <g clip-path="url(#circleClip)">
+    <circle cx="256" cy="256" r="244" fill="url(#bgGrad)"/>
+
+    <!-- Snowflakes -->
+    <g fill="#FFFFFF" opacity="0.75">
+      <circle cx="105" cy="140" r="4"/>
+      <circle cx="145" cy="235" r="3"/>
+      <circle cx="395" cy="150" r="5"/>
+      <circle cx="420" cy="270" r="3.5"/>
+      <circle cx="88" cy="310" r="4.5"/>
+      <circle cx="360" cy="95" r="3"/>
+      <circle cx="170" cy="105" r="3.5"/>
+    </g>
+
+    <!-- Snow mound -->
+    <path d="M20,425 Q140,382 256,396 Q380,410 492,425 L492,512 L20,512 Z" fill="#E2E8F0"/>
+    <path d="M20,432 Q140,390 256,404 Q380,418 492,432 L492,512 L20,512 Z" fill="#FFFFFF"/>
+
+    <!-- Bear tail -->
+    <circle cx="322" cy="355" r="16" fill="#A85A24"/>
+
+    <!-- Legs -->
+    <ellipse cx="215" cy="402" rx="28" ry="20" fill="#B5652B" stroke="#7C3F16" stroke-width="3"/>
+    <ellipse cx="297" cy="402" rx="28" ry="20" fill="#B5652B" stroke="#7C3F16" stroke-width="3"/>
+
+    <!-- Left waving arm -->
+    <path d="M188,285 Q138,248 128,220 Q122,202 142,196 Q160,192 172,216 L202,258 Z" fill="url(#furGrad)" stroke="#7C3F16" stroke-width="3"/>
+
+    <!-- Right arm holding trophy -->
+    <path d="M322,282 Q368,255 376,222 Q380,204 360,200 Q344,198 334,222 L306,258 Z" fill="url(#furGrad)" stroke="#7C3F16" stroke-width="3"/>
+
+    <!-- Body -->
+    <ellipse cx="256" cy="328" rx="78" ry="82" fill="url(#furGrad)" stroke="#7C3F16" stroke-width="3"/>
+    <ellipse cx="256" cy="336" rx="48" ry="56" fill="#FDE6C4"/>
+
+    <!-- Golden Trophy -->
+    <g transform="translate(342, 138)">
+      <path d="M12,16 L58,16 L52,52 Q48,72 35,74 Q22,72 18,52 Z" fill="url(#goldGrad)" stroke="#92400E" stroke-width="2.5"/>
+      <path d="M14,22 Q0,24 2,38 Q5,48 18,46" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M56,22 Q70,24 68,38 Q65,48 52,46" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+      <rect x="30" y="72" width="10" height="16" fill="#D97706"/>
+      <rect x="20" y="86" width="30" height="10" rx="4" fill="#B45309"/>
+      <polygon points="35,28 38,36 46,36 40,41 42,49 35,44 28,49 30,41 24,36 32,36" fill="#FFFBEB"/>
+    </g>
+
+    <!-- Ears -->
+    <circle cx="190" cy="150" r="24" fill="#C67B3E" stroke="#7C3F16" stroke-width="3"/>
+    <circle cx="190" cy="150" r="13" fill="#FDE6C4"/>
+    <circle cx="322" cy="150" r="24" fill="#C67B3E" stroke="#7C3F16" stroke-width="3"/>
+    <circle cx="322" cy="150" r="13" fill="#FDE6C4"/>
+
+    <!-- Head -->
+    <ellipse cx="256" cy="204" rx="78" ry="68" fill="url(#furGrad)" stroke="#7C3F16" stroke-width="3"/>
+
+    <!-- Cheeks -->
+    <ellipse cx="204" cy="218" rx="14" ry="8" fill="#F48B7B" opacity="0.65"/>
+    <ellipse cx="308" cy="218" rx="14" ry="8" fill="#F48B7B" opacity="0.65"/>
+
+    <!-- Muzzle -->
+    <ellipse cx="256" cy="222" rx="34" ry="26" fill="#FDE6C4"/>
+    <ellipse cx="256" cy="209" rx="12" ry="8" fill="#4A2511"/>
+    <path d="M242,226 Q256,242 270,226" fill="#881337" stroke="#4A2511" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Eyes & Brows -->
+    <path d="M214,174 Q224,167 234,172" fill="none" stroke="#5C2E12" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M278,172 Q288,167 298,174" fill="none" stroke="#5C2E12" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="224" cy="193" r="10" fill="#2E1608"/>
+    <circle cx="227" cy="189" r="3.5" fill="#FFFFFF"/>
+    <circle cx="288" cy="193" r="10" fill="#2E1608"/>
+    <circle cx="291" cy="189" r="3.5" fill="#FFFFFF"/>
+
+    <!-- Santa Hat -->
+    <path d="M196,154 Q236,74 316,96 Q344,104 336,134 Q306,120 296,144 Z" fill="url(#hatGrad)" stroke="#881337" stroke-width="2.5"/>
+    <rect x="190" y="138" width="128" height="24" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <circle cx="338" cy="134" r="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  </g>
+</svg>

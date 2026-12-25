@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện tập: Dao động điều hòa & Con lắc - Vật lý</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; }
+    @keyframes popCorrect { 0% { transform: scale(1); } 50% { transform: scale(1.015); } 100% { transform: scale(1); } }
+    @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .anim-correct { animation: popCorrect 0.28s ease-out; }
+    .anim-wrong { animation: shakeWrong 0.28s ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+
+  <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0] px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-mono font-bold text-sm" id="mobileTimer">00:00</span>
+      <span class="text-xs font-semibold text-slate-500" id="mobileProgress">0/5 câu</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleMobileDrawer(true)" class="px-3 py-1.5 rounded-xl border border-[#E2E8F0] text-xs font-semibold bg-white">Bảng câu</button>
+      <button onclick="submitExam()" id="mobileSubmitBtn" class="px-3.5 py-1.5 rounded-xl bg-[#4F46E5] text-white text-xs font-semibold">Nộp bài</button>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-[#10B981]">📚 LUYỆN TẬP</span>
+          <span class="text-xs font-semibold text-slate-500">Vật lý</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">Đề 01: Dao động điều hòa & Con lắc</h1>
+      </div>
+      <div class="w-full sm:w-56">
+        <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+          <span>Tiến độ</span>
+          <span id="progressText">0/5</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-[#4F46E5] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultCard" class="hidden bg-white border border-[#E2E8F0] rounded-2xl p-6 mb-6 space-y-5 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Kết quả Luyện tập</span>
+          <div class="flex items-baseline gap-3 mt-1">
+            <span id="resultScore" class="text-4xl font-extrabold text-[#0F172A]">0.0</span>
+            <span class="text-sm font-semibold text-slate-400">/ 10 điểm</span>
+          </div>
+          <p id="resultStats" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="syncStatusBadge" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-[#F59E0B]">
+            Đang lưu kết quả...
+          </span>
+          <button onclick="resetExam()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-semibold text-[#0F172A] transition">
+            🔄 Làm lại đề này
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+        <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#4F46E5] text-white">Tất cả</button>
+        <button data-filter="wrong" onclick="setFilter('wrong')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Chỉ xem câu sai</button>
+        <button data-filter="correct" onclick="setFilter('correct')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Câu đúng</button>
+        <button data-filter="unanswered" onclick="setFilter('unanswered')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Chưa làm</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-10 gap-6 items-start">
+      <div id="questionsContainer" class="lg:col-span-7 space-y-5"></div>
+      <aside class="hidden lg:block lg:col-span-3 sticky top-6 space-y-4">
+        <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <span class="text-xs font-semibold text-slate-500 uppercase">Thời gian làm</span>
+            <span id="desktopTimer" class="font-mono text-2xl font-extrabold text-[#4F46E5]">00:00</span>
+          </div>
+          <label class="flex items-center justify-between gap-3 cursor-pointer p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="text-xs font-semibold text-[#0F172A] leading-snug">Hiện đáp án & giải thích ngay khi chọn</span>
+            <input id="instantModeToggle" type="checkbox" checked onchange="toggleInstantMode(this.checked)" class="w-4 h-4 accent-[#4F46E5]" />
+          </label>
+          <div>
+            <div class="text-xs font-semibold text-slate-500 mb-2.5">Bảng điều hướng câu hỏi</div>
+            <div id="desktopPalette" class="grid grid-cols-5 gap-2"></div>
+          </div>
+          <button id="desktopSubmitBtn" onclick="submitExam()" class="w-full py-3 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-sm transition shadow-sm">
+            Hoàn thành & Nộp bài
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="mobileDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-end lg:hidden">
+    <div class="bg-white w-full rounded-t-2xl p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">Bảng câu hỏi & Cài đặt</h3>
+        <button onclick="toggleMobileDrawer(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 text-sm font-bold">✕</button>
+      </div>
+      <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <span class="text-xs font-semibold">Hiện đáp án ngay khi chọn</span>
+        <input id="mobileInstantToggle" type="checkbox" checked onchange="toggleInstantMode(this.checked)" class="w-4 h-4 accent-[#4F46E5]" />
+      </label>
+      <div id="mobilePalette" class="grid grid-cols-5 gap-2"></div>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_META = {
+      subject_id: "vat-ly",
+      subject_name: "Vật lý",
+      exam_id: "lt-vat-ly-de-01-dao-dong-co",
+      exam_title: "Đề 01: Dao động điều hòa & Con lắc"
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        question: "Một vật dao động điều hòa với phương trình $x = 6\\cos(4\\pi t + \\frac{\\pi}{3})\\text{ (cm)}$. Chu kỳ dao động của vật là:",
+        options: ["$0{,}5\\text{ s}$", "$2\\text{ s}$", "$0{,}25\\text{ s}$", "$4\\text{ s}$"],
+        answer: 0,
+        explanation: "Tần số góc $\\omega = 4\\pi\\text{ rad/s}$. Chu kỳ $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{4\\pi} = 0{,}5\\text{ s}$."
+      },
+      {
+        id: 2,
+        question: "Trong dao động điều hòa, gia tốc biến đổi điều hòa:",
+        options: [
+          "Cùng pha với li độ",
+          "Ngược pha với li độ",
+          "Sớm pha $\\frac{\\pi}{2}$ so với li độ",
+          "Trễ pha $\\frac{\\pi}{2}$ so với li độ"
+        ],
+        answer: 1,
+        explanation: "Ta có $a = -\\omega^2 x$, nên gia tốc $a$ luôn ngược pha với li độ $x$."
+      },
+      {
+        id: 3,
+        question: "Một con lắc lò xo gồm vật nhỏ khối lượng $m = 100\\text{ g}$ và lò xo có độ cứng $k = 40\\text{ N/m}$. Lấy $\\pi^2 = 10$. Chu kỳ dao động riêng của con lắc là:",
+        options: ["$0{,}1\\text{ s}$", "$0{,}2\\text{ s}$", "$0{,}314\\text{ s}$", "$0{,}5\\text{ s}$"],
+        answer: 2,
+        explanation: "$T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{0{,}1}{40}} = 2\\pi \\cdot \\frac{1}{20} = \\frac{\\pi}{10} \\approx 0{,}314\\text{ s}$."
+      },
+      {
+        id: 4,
+        question: "Khi nói về dao động tắt dần của một con lắc, phát biểu nào sau đây đúng?",
+        options: [
+          "Biên độ dao động giảm dần theo thời gian",
+          "Tần số dao động tăng dần theo thời gian",
+          "Cơ năng của vật không đổi theo thời gian",
+          "Nguyên nhân do lực đàn hồi gây ra"
+        ],
+        answer: 0,
+        explanation: "Dao động tắt dần có biên độ và cơ năng giảm dần theo thời gian do tác dụng của lực cản môi trường (ma sát)."
+      },
+      {
+        id: 5,
+        question: "Một vật dao động điều hòa có vận tốc cực đại $v_{\\max} = 40\\text{ cm/s}$ và gia tốc cực đại $a_{\\max} = 3{,}2\\text{ m/s}^2$. Biên độ dao động của vật là:",
+        options: ["$5\\text{ cm}$", "$10\\text{ cm}$", "$2\\text{ cm}$", "$4\\text{ cm}$"],
+        answer: 0,
+        explanation: "Đổi $a_{\\max} = 320\\text{ cm/s}^2$. Ta có $\\omega = \\frac{a_{\\max}}{v_{\\max}} = \\frac{320}{40} = 8\\text{ rad/s}$. Suy ra biên độ $A = \\frac{v_{\\max}}{\\omega} = \\frac{40}{8} = 5\\text{ cm}$."
+      }
+    ];
+
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let instantMode = true;
+    let submitted = false;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      startTimer();
+      renderQuestions();
+      renderPalettes();
+      updateProgress();
+      listenSyncResult();
+    });
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!submitted) {
+          elapsedSeconds++;
+          const txt = formatMMSS(elapsedSeconds);
+          document.getElementById('desktopTimer').textContent = txt;
+          document.getElementById('mobileTimer').textContent = txt;
+        }
+      }, 1000);
+    }
+
+    function formatMMSS(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function toggleInstantMode(val) {
+      instantMode = val;
+      document.getElementById('instantModeToggle').checked = val;
+      document.getElementById('mobileInstantToggle').checked = val;
+      renderQuestions();
+      renderPalettes();
+    }
+
+    function renderMath() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const letters = ['A', 'B', 'C', 'D'];
+      const html = QUESTIONS.map((q, idx) => {
+        const chosen = userAnswers[idx];
+        const reveal = submitted || (instantMode && chosen !== null);
+        if (submitted && currentFilter !== 'all') {
+          if (currentFilter === 'wrong' && (chosen === null || chosen === q.answer)) return '';
+          if (currentFilter === 'correct' && chosen !== q.answer) return '';
+          if (currentFilter === 'unanswered' && chosen !== null) return '';
+        }
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          const isChosen = chosen === optIdx;
+          const isRight = q.answer === optIdx;
+          let cls = 'border-[#E2E8F0] bg-white hover:border-[#4F46E5] hover:bg-indigo-50/30 text-[#0F172A]';
+          if (reveal) {
+            if (isRight) cls = 'border-[#10B981] bg-emerald-50 text-emerald-950 anim-correct';
+            else if (isChosen && !isRight) cls = 'border-[#EF4444] bg-red-50 text-red-950 anim-wrong';
+            else cls = 'border-[#E2E8F0] bg-slate-50/60 text-slate-500';
+          } else if (isChosen) {
+            cls = 'border-[#4F46E5] bg-indigo-50 text-[#4F46E5] font-semibold';
+          }
+          return `
+            <button type="button" ${submitted ? 'disabled' : ''} onclick="selectOption(${idx}, ${optIdx})" class="w-full text-left px-4 py-3 rounded-xl border-2 transition flex items-start gap-3 ${cls}">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isChosen || (reveal && isRight) ? 'bg-white/90 shadow-sm' : 'bg-slate-100 text-slate-600'}">${letters[optIdx]}</span>
+              <span class="pt-0.5 text-sm sm:text-base leading-relaxed">${opt}</span>
+            </button>`;
+        }).join('');
+
+        const explanationHtml = reveal ? `
+          <div class="mt-4 p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 text-sm text-slate-700 space-y-1">
+            <div class="font-bold text-[#4F46E5] text-xs uppercase">💡 Lời giải chi tiết</div>
+            <div class="leading-relaxed">${q.explanation}</div>
+          </div>` : '';
+
+        return `
+          <div id="q-card-${idx}" class="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-[#4F46E5]">Câu ${idx + 1}</span>
+              ${reveal ? (chosen === q.answer ? '<span class="text-xs font-bold text-[#10B981]">✓ Chính xác</span>' : chosen === null ? '<span class="text-xs font-bold text-[#F59E0B]">Chưa làm</span>' : '<span class="text-xs font-bold text-[#EF4444]">✕ Chưa đúng</span>') : ''}
+            </div>
+            <div class="text-base font-semibold text-[#0F172A] leading-relaxed mb-4">${q.question}</div>
+            <div class="space-y-2.5">${optionsHtml}</div>
+            ${explanationHtml}
+          </div>`;
+      }).join('');
+
+      container.innerHTML = html || `<div class="bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center text-sm text-slate-500">Không có câu hỏi nào thuộc bộ lọc này.</div>`;
+      setTimeout(renderMath, 0);
+    }
+
+    function selectOption(qIdx, optIdx) {
+      if (submitted) return;
+      userAnswers[qIdx] = optIdx;
+      renderQuestions();
+      renderPalettes();
+      updateProgress();
+    }
+
+    function renderPalettes() {
+      ['desktopPalette', 'mobilePalette'].forEach(elId => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = QUESTIONS.map((q, idx) => {
+          const chosen = userAnswers[idx];
+          const reveal = submitted || (instantMode && chosen !== null);
+          let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+          if (reveal) {
+            if (chosen === q.answer) cls = 'bg-[#10B981] text-white border-[#10B981]';
+            else if (chosen !== null) cls = 'bg-[#EF4444] text-white border-[#EF4444]';
+            else cls = 'bg-amber-100 text-amber-700 border-amber-200';
+          } else if (chosen !== null) {
+            cls = 'bg-[#4F46E5] text-white border-[#4F46E5]';
+          }
+          return `<button onclick="scrollToQuestion(${idx})" class="h-9 rounded-xl border font-bold text-xs transition hover:opacity-90 ${cls}">${idx + 1}</button>`;
+        }).join('');
+      });
+    }
+
+    function scrollToQuestion(idx) {
+      toggleMobileDrawer(false);
+      document.getElementById(`q-card-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function toggleMobileDrawer(open) {
+      document.getElementById('mobileDrawer').classList.toggle('hidden', !open);
+    }
+
+    function updateProgress() {
+      const done = userAnswers.filter(a => a !== null).length;
+      const total = QUESTIONS.length;
+      document.getElementById('progressText').textContent = `${done}/${total}`;
+      document.getElementById('mobileProgress').textContent = `${done}/${total} câu`;
+      document.getElementById('progressBar').style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === f
+          ? 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#4F46E5] text-white'
+          : 'filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700';
+      });
+      renderQuestions();
+    }
+
+    function submitExam() {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+      let correctCount = 0, unansweredCount = 0;
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === null) unansweredCount++;
+        else if (userAnswers[idx] === q.answer) correctCount++;
+      });
+      const totalQuestions = QUESTIONS.length;
+      const wrongCount = totalQuestions - correctCount - unansweredCount;
+      const score = Number(((correctCount / totalQuestions) * 10).toFixed(2));
+
+      document.getElementById('resultScore').textContent = score.toFixed(2);
+      document.getElementById('resultStats').textContent =
+        `Đúng ${correctCount}/${totalQuestions} câu • Sai ${wrongCount} • Chưa làm ${unansweredCount} • Thời gian: ${formatMMSS(elapsedSeconds)}`;
+      document.getElementById('resultCard').classList.remove('hidden');
+      document.getElementById('desktopSubmitBtn').disabled = true;
+      document.getElementById('desktopSubmitBtn').textContent = 'Đã nộp bài';
+      document.getElementById('mobileSubmitBtn').disabled = true;
+      document.getElementById('mobileSubmitBtn').textContent = 'Đã nộp';
+
+      renderQuestions();
+      renderPalettes();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (score >= 8.0 && typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+
+      syncScore({
+        mode: "luyen_tap",
+        subject_id: EXAM_META.subject_id,
+        subject_name: EXAM_META.subject_name,
+        exam_id: EXAM_META.exam_id,
+        exam_title: EXAM_META.exam_title,
+        score: Number(score.toFixed(2)),
+        correct_count: correctCount,
+        total_questions: totalQuestions,
+        duration_sec: elapsedSeconds
+      });
+    }
+
+    async function syncScore(payload) {
+      const badge = document.getElementById('syncStatusBadge');
+      badge.textContent = 'Đang lưu kết quả...';
+      badge.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-[#F59E0B]';
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'EXAM_SUBMIT', payload }, '*');
+        return;
+      }
+      try {
+        const user = JSON.parse(localStorage.getItem('examhub_user') || 'null');
+        const apiUrl = localStorage.getItem('examhub_api_url');
+        if (!user || !apiUrl) {
+          badge.textContent = 'Đăng nhập trên hệ thống để lưu điểm vào Bảng xếp hạng.';
+          badge.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600';
+          return;
+        }
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'submitScore', ...user, ...payload })
+        });
+        const data = await res.json();
+        if (data.success) {
+          badge.textContent = `✓ Đã ghi nhận kết quả (Hạng tổng: #${data.overall_rank || '--'})`;
+          badge.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-[#10B981]';
+        } else throw new Error(data.error);
+      } catch (err) {
+        badge.textContent = 'Không thể lưu kết quả: ' + err.message;
+        badge.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-50 text-[#EF4444]';
+      }
+    }
+
+    function listenSyncResult() {
+      window.addEventListener('message', (event) => {
+        const msg = event.data;
+        if (!msg || msg.type !== 'EXAM_SYNC_RESULT') return;
+        const badge = document.getElementById('syncStatusBadge');
+        badge.textContent = msg.message || (msg.success ? '✓ Đã ghi nhận kết quả!' : 'Không thể lưu kết quả');
+        badge.className = msg.success
+          ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-[#10B981]'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-50 text-[#EF4444]';
+      });
+    }
+
+    function resetExam() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      submitted = false;
+      elapsedSeconds = 0;
+      currentFilter = 'all';
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('desktopTimer').textContent = '00:00';
+      document.getElementById('mobileTimer').textContent = '00:00';
+      document.getElementById('desktopSubmitBtn').disabled = false;
+      document.getElementById('desktopSubmitBtn').textContent = 'Hoàn thành & Nộp bài';
+      document.getElementById('mobileSubmitBtn').disabled = false;
+      document.getElementById('mobileSubmitBtn').textContent = 'Nộp bài';
+      startTimer();
+      renderQuestions();
+      renderPalettes();
+      updateProgress();
+    }
+  </script>
+</body>
+</html>

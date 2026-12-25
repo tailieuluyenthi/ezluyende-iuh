@@ -1,0 +1,21 @@
+THƯ MỤC ẢNH HIỂN THỊ TRÊN EZLUYENDE IUH
+=====================================
+
+Bạn có thể tự do thêm, xóa hoặc thay thế bất kỳ tệp ảnh nào (.jpg, .jpeg, .png, .webp, .gif, .svg) trong thư mục `images/` này.
+
+Danh sách tên ảnh chuẩn đã ghép sẵn vào các khu vực trên web:
+- mascot-01-chia-khoa.jpg   : Gấu cầm chìa khóa vàng
+- mascot-02-qua-tang.jpg     : Gấu ôm hộp quà
+- mascot-03-hoc-tap.jpg      : Gấu trong quả cầu tuyết làm bài trên laptop
+- mascot-04-chien-thang.svg  : Gấu nâng cúp chiến thắng (có sẵn)
+- mascot-05-doc-sach.svg     : Gấu đeo kính đọc sách (có sẵn)
+- mascot-06-shiba-cup.jpg    : Shiba cầm cúp vàng
+- mascot-07-cu-a-plus.jpg    : Cú mèo đeo kính + điểm A+ (Banner Luyện tập)
+- mascot-08-tho-100.jpg      : Thỏ trắng đạt 100% (Banner Đóng góp)
+- mascot-09-meo-ghi-chep.jpg : Mèo tam thể ghi chép bài
+- mascot-10-gau-cup.jpg      : Gấu cầm cúp vàng
+- mascot-11-gau-10-diem.jpg  : Gấu cầm bài thi 10/10 A+
+- mascot-12-gau-ban-hoc.jpg  : Gấu học bài bên đèn bàn & laptop
+- mascot-13-bxh-top1.jpg     : Banner Bảng Xếp Hạng Top 1 (Banner Bảng xếp hạng)
+- mascot-14-gau-cham-chi.jpg : Gấu quyết tâm ôn thi (Banner Thi thử)
+- mascot-15-dua-top.jpg      : Cả đội chạy đua lên đỉnh vinh quang

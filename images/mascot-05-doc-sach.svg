@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad2" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#185C43"/>
+      <stop offset="100%" stop-color="#0D3A2A"/>
+    </radialGradient>
+    <linearGradient id="furGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D98A48"/>
+      <stop offset="100%" stop-color="#B5652B"/>
+    </linearGradient>
+    <linearGradient id="hatGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="55%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <clipPath id="circleClip2">
+      <circle cx="256" cy="256" r="244"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="#0B3325"/>
+  <g clip-path="url(#circleClip2)">
+    <circle cx="256" cy="256" r="244" fill="url(#bgGrad2)"/>
+
+    <g fill="#FFFFFF" opacity="0.75">
+      <circle cx="96" cy="175" r="4"/>
+      <circle cx="135" cy="110" r="3"/>
+      <circle cx="388" cy="135" r="4.5"/>
+      <circle cx="415" cy="255" r="3"/>
+      <circle cx="92" cy="305" r="4"/>
+      <circle cx="362" cy="315" r="3.5"/>
+    </g>
+
+    <path d="M20,425 Q140,382 256,396 Q380,410 492,425 L492,512 L20,512 Z" fill="#E2E8F0"/>
+    <path d="M20,432 Q140,390 256,404 Q380,418 492,432 L492,512 L20,512 Z" fill="#FFFFFF"/>
+
+    <!-- Seated legs -->
+    <ellipse cx="195" cy="396" rx="34" ry="22" fill="#B5652B" stroke="#7C3F16" stroke-width="3"/>
+    <ellipse cx="317" cy="396" rx="34" ry="22" fill="#B5652B" stroke="#7C3F16" stroke-width="3"/>
+
+    <!-- Body -->
+    <ellipse cx="256" cy="332" rx="76" ry="74" fill="url(#furGrad2)" stroke="#7C3F16" stroke-width="3"/>
+    <ellipse cx="256" cy="336" rx="46" ry="50" fill="#FDE6C4"/>
+
+    <!-- Open Book -->
+    <g transform="translate(174, 286)">
+      <path d="M6,16 Q42,4 82,18 L82,82 Q42,68 6,80 Z" fill="#FFFFFF" stroke="#4F46E5" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M158,16 Q122,4 82,18 L82,82 Q122,68 158,80 Z" fill="#F8FAFC" stroke="#4F46E5" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="22" y1="34" x2="66" y2="38" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="22" y1="48" x2="66" y2="52" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="22" y1="62" x2="56" y2="65" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="98" y1="38" x2="142" y2="34" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="98" y1="52" x2="142" y2="48" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="104" y1="65" x2="142" y2="62" stroke="#6366F1" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Paws holding book -->
+    <ellipse cx="176" cy="334" rx="22" ry="16" fill="#C67B3E" stroke="#7C3F16" stroke-width="3"/>
+    <ellipse cx="336" cy="334" rx="22" ry="16" fill="#C67B3E" stroke="#7C3F16" stroke-width="3"/>
+
+    <!-- Ears -->
+    <circle cx="190" cy="148" r="24" fill="#C67B3E" stroke="#7C3F16" stroke-width="3"/>
+    <circle cx="190" cy="148" r="13" fill="#FDE6C4"/>
+    <circle cx="322" cy="148" r="24" fill="#C67B3E" stroke="#7C3F16" stroke-width="3"/>
+    <circle cx="322" cy="148" r="13" fill="#FDE6C4"/>
+
+    <!-- Head -->
+    <ellipse cx="256" cy="204" rx="78" ry="68" fill="url(#furGrad2)" stroke="#7C3F16" stroke-width="3"/>
+    <ellipse cx="204" cy="218" rx="14" ry="8" fill="#F48B7B" opacity="0.65"/>
+    <ellipse cx="308" cy="218" rx="14" ry="8" fill="#F48B7B" opacity="0.65"/>
+
+    <!-- Muzzle -->
+    <ellipse cx="256" cy="222" rx="34" ry="26" fill="#FDE6C4"/>
+    <ellipse cx="256" cy="209" rx="12" ry="8" fill="#4A2511"/>
+    <path d="M244,226 Q256,238 268,226" fill="none" stroke="#4A2511" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Eyes & Round Study Glasses -->
+    <circle cx="224" cy="193" r="9" fill="#2E1608"/>
+    <circle cx="227" cy="190" r="3" fill="#FFFFFF"/>
+    <circle cx="288" cy="193" r="9" fill="#2E1608"/>
+    <circle cx="291" cy="190" r="3" fill="#FFFFFF"/>
+    <circle cx="224" cy="193" r="20" fill="rgba(255,255,255,0.12)" stroke="#F59E0B" stroke-width="3.5"/>
+    <circle cx="288" cy="193" r="20" fill="rgba(255,255,255,0.12)" stroke="#F59E0B" stroke-width="3.5"/>
+    <line x1="244" y1="193" x2="268" y2="193" stroke="#F59E0B" stroke-width="3.5"/>
+
+    <!-- Santa Hat -->
+    <path d="M196,154 Q236,74 316,96 Q344,104 336,134 Q306,120 296,144 Z" fill="url(#hatGrad2)" stroke="#881337" stroke-width="2.5"/>
+    <rect x="190" y="138" width="128" height="24" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <circle cx="338" cy="134" r="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  </g>
+</svg>
