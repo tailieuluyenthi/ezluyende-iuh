@@ -10,22 +10,41 @@
  */
 window.CONFIG = {
   APP_NAME: "EZLUYENDE IUH",
-  APP_TAGLINE: "Nền tảng Luyện Đề & Thi Thử Thông Minh",
+  APP_TAGLINE: "Nền tảng ôn luyện & đánh giá năng lực trực tuyến — chấm điểm tức thì, lời giải chuẩn xác, vinh danh thành tích thực chất.",
 
-  // Dán Web App URL từ Google Apps Script (đuôi /exec)
-  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw34-YYzO4yFeXPh4erg-HHOvBfTSrBZy8k1dQoNKdwR5dSr8Mu4DrFLoPu7x_URJpVEg/exec",
+  // Dán Web App URL (/exec) vào đây
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwOI_m_Wmqb_UFa_urKglIeTA8z6e7kDexY3OU4pwxhfi9CmECvYx9UhGnnSxbzqEwD/exec",
 
-  // Thông tin GitHub Repository (dùng để tự động quét thư mục LuyenTap/ & ThiThu/)
+  // Thông tin kho đề trực tuyến (nếu để trống sẽ tự suy luận khi host trên github.io)
   GITHUB_OWNER: "tailieuluyenthi",
   GITHUB_REPO: "ezluyende-iuh",
   GITHUB_BRANCH: "main",
 
-  // Chuỗi salt cố định để băm SHA-256 mật khẩu trước khi gửi sang Google Sheets
+  // Chuỗi salt cố định để băm SHA-256 mật khẩu trước khi gửi
   PASSWORD_SALT: "ExamHub_VN_2026_SecureSalt_#9482",
 
-  // Xác thực khu vực Admin (SHA-256 của "ExamHub_Admin|<mat-khau>")
+  // Xác thực khu vực Quản trị (SHA-256 của "ExamHub_Admin|<mat-khau>")
   ADMIN_SALT: "ExamHub_Admin",
   ADMIN_PASSWORD_HASH: "86e988013858d516607398b1d1f01d11e1f00bf1b208a6d465ac7b1d76b86485",
+
+  // Giá trị dự phòng khi ngoại tuyến (sẽ tự động ghi đè theo cấu hình từ máy chủ)
+  DEFAULT_POINT_SETTINGS: {
+    point_system_enabled: "TRUE",
+    cost_download_doc: "1",
+    cost_unlock_practice: "2",
+    cost_unlock_mock: "1",
+    ref_signup_bonus: "5",
+    ref_60m_bonus_referrer: "5",
+    ref_60m_bonus_invitee: "5",
+    point_shop_enabled: "FALSE",
+    price_single_vnd: "2500",
+    combo_points: "5",
+    combo_price_vnd: "10000",
+    monthly_reward_enabled: "TRUE",
+    reward_top1_points: "10",
+    reward_top2_points: "5",
+    reward_top3_points: "3"
+  },
 
   // Giới hạn dung lượng tài liệu đóng góp (MB)
   MAX_UPLOAD_MB: 15,
