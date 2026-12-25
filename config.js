@@ -13,11 +13,11 @@ window.CONFIG = {
   APP_TAGLINE: "Nền tảng Luyện Đề & Thi Thử Thông Minh",
 
   // Dán Web App URL từ Google Apps Script (đuôi /exec)
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw34-YYzO4yFeXPh4erg-HHOvBfTSrBZy8k1dQoNKdwR5dSr8Mu4DrFLoPu7x_URJpVEg/exec",
 
   // Thông tin GitHub Repository (dùng để tự động quét thư mục LuyenTap/ & ThiThu/)
-  GITHUB_OWNER: "",
-  GITHUB_REPO: "",
+  GITHUB_OWNER: "tailieuluyenthi",
+  GITHUB_REPO: "ezluyende-iuh",
   GITHUB_BRANCH: "main",
 
   // Chuỗi salt cố định để băm SHA-256 mật khẩu trước khi gửi sang Google Sheets
