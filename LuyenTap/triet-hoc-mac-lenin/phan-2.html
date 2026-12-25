@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hỏi đáp Triết học Mác – Lênin (Phần 2) - ExamHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            brand: '#4F46E5',
+            surface: '#FFFFFF',
+            canvas: '#F8FAFC',
+            borderline: '#E2E8F0',
+            ink: '#0F172A',
+            correct: '#10B981',
+            warn: '#F59E0B',
+            wrong: '#EF4444',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .option-card {
+      transition: all 0.16s ease;
+    }
+    .palette-btn {
+      transition: all 0.15s ease;
+    }
+    .explanation-box {
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+    .explanation-closed {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .explanation-open {
+      max-height: 500px;
+      opacity: 1;
+      margin-top: 0.75rem;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased">
+
+  <!-- Mobile Sticky Header -->
+  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E2E8F0] px-4 py-3 shadow-sm">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-50 text-[#4F46E5] font-bold text-sm shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+          </svg>
+          <span id="mobileTimer">00:00</span>
+        </div>
+        <span class="text-sm font-semibold text-slate-600 whitespace-nowrap">
+          Tiến độ: <span id="mobileProgress" class="text-[#0F172A] font-bold">0/100</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openDrawerBtn" type="button" class="px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 active:scale-95">
+          Bảng câu
+        </button>
+        <button id="mobileSubmitBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#4F46E5] text-white text-sm font-semibold hover:bg-indigo-700 active:scale-95">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Start Screen (Only for thi_thu mode) -->
+  <div id="startScreen" class="hidden fixed inset-0 z-50 bg-[#F8FAFC] flex items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-[#4F46E5] text-xs font-bold uppercase tracking-wider mb-4">
+        Chế độ Thi thử
+      </div>
+      <h1 id="startExamTitle" class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight mb-2"></h1>
+      <p id="startSubjectName" class="text-slate-500 font-medium mb-6"></p>
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
+          <p class="text-xs text-slate-500 font-medium">Số câu hỏi</p>
+          <p id="startTotalQ" class="text-xl font-bold text-[#0F172A] mt-0.5"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]">
+          <p class="text-xs text-slate-500 font-medium">Thời gian làm bài</p>
+          <p id="startTimeLimit" class="text-xl font-bold text-[#4F46E5] mt-0.5"></p>
+        </div>
+      </div>
+      <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-sm text-amber-900 space-y-1.5 mb-6">
+        <p class="font-bold">Quy định phòng thi:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Đồng hồ đếm ngược sẽ bắt đầu chạy ngay sau khi bấm <strong>Bắt đầu làm bài</strong>.</li>
+          <li>Đáp án và lời giải chi tiết sẽ bị ẩn hoàn toàn trong suốt thời gian làm bài.</li>
+          <li>Bạn có thể cắm cờ các câu hỏi cần xem lại và kiểm tra ở Bảng điều hướng.</li>
+          <li>Khi hết giờ (00:00), hệ thống sẽ tự động khóa bài và nộp ngay.</li>
+        </ul>
+      </div>
+      <button id="startExamBtn" type="button" class="w-full py-3.5 rounded-2xl bg-[#4F46E5] text-white font-bold text-base hover:bg-indigo-700 transition active:scale-[0.99]">
+        Bắt đầu làm bài
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div id="appContainer" class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
+    <!-- Title Banner -->
+    <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 mb-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-[#4F46E5]"></span>
+            <span id="subjectBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700"></span>
+          </div>
+          <h1 id="examTitle" class="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug"></h1>
+          <p class="text-sm text-slate-500 mt-1">Tổng hợp 100 câu hỏi trắc nghiệm bổ sung: IV. Ý thức xã hội &amp; V. Triết học về con người (Câu 542 – 641)</p>
+        </div>
+
+        <!-- Instant feedback toggle (luyen_tap only) -->
+        <div id="instantToggleWrap" class="flex items-center gap-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl px-4 py-3 shrink-0">
+          <label for="instantToggle" class="flex items-center gap-3 cursor-pointer select-none">
+            <input id="instantToggle" type="checkbox" checked class="sr-only peer" />
+            <div class="relative w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4F46E5]"></div>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700 max-w-[200px] leading-tight">
+              Hiện đáp án &amp; giải thích ngay khi chọn
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Summary Card (Hidden until submitted) -->
+    <section id="resultSummary" class="hidden bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 mb-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 pb-5 border-b border-[#E2E8F0]">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">Kết quả bài làm</h2>
+          <div id="syncBadge" class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse"></span>
+            <span>Đang đồng bộ điểm lên Bảng xếp hạng...</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-center px-5 py-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide">Điểm số</p>
+            <p id="finalScore" class="text-3xl font-extrabold text-[#4F46E5]">0.00</p>
+            <p class="text-[11px] text-indigo-500 font-medium">Thang điểm 10</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+          <p class="text-xs font-medium text-emerald-700">Số câu đúng</p>
+          <p id="statCorrect" class="text-xl font-bold text-[#10B981]">0</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-red-50/70 border border-red-200">
+          <p class="text-xs font-medium text-red-700">Số câu sai</p>
+          <p id="statWrong" class="text-xl font-bold text-[#EF4444]">0</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-[#E2E8F0]">
+          <p class="text-xs font-medium text-slate-600">Chưa làm</p>
+          <p id="statUnanswered" class="text-xl font-bold text-slate-700">0</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+          <p class="text-xs font-medium text-indigo-700">Thời gian hoàn thành</p>
+          <p id="statDuration" class="text-xl font-bold text-[#4F46E5]">00:00</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="filterBar">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#4F46E5] text-white">Tất cả</button>
+          <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#E2E8F0] text-slate-700 hover:bg-slate-50">Câu sai</button>
+          <button type="button" data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#E2E8F0] text-slate-700 hover:bg-slate-50">Câu đúng</button>
+          <button type="button" data-filter="unanswered" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#E2E8F0] text-slate-700 hover:bg-slate-50">Chưa làm</button>
+        </div>
+        <button id="retryBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-[#4F46E5] text-white text-sm font-semibold hover:bg-indigo-700 transition active:scale-95">
+          Làm lại đề này
+        </button>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Questions (70% -> 8/12) -->
+      <main id="questionsList" class="lg:col-span-8 space-y-4"></main>
+
+      <!-- Right Column: Sticky Sidebar (30% -> 4/12) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-6">
+        <div class="bg-white border border-[#E2E8F0] rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4 pb-4 border-b border-[#E2E8F0]">
+            <div>
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Thời gian</p>
+              <p id="desktopTimer" class="text-2xl font-extrabold text-[#4F46E5] tabular-nums">00:00</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tiến độ</p>
+              <p id="desktopProgress" class="text-lg font-bold text-[#0F172A]">0/100</p>
+            </div>
+          </div>
+
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+            <div id="progressBar" class="h-full bg-[#4F46E5] transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Bảng điều hướng câu hỏi</p>
+          <div id="desktopPalette" class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-[420px] overflow-y-auto pr-1 mb-4"></div>
+
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-slate-500 mb-5 pt-3 border-t border-[#E2E8F0]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-[#E2E8F0]"></span>Chưa làm</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#4F46E5]"></span>Đã chọn</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#10B981]"></span>Đúng</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#EF4444]"></span>Sai</span>
+            <span id="legendFlag" class="hidden inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#F59E0B]"></span>Cắm cờ</span>
+          </div>
+
+          <button id="desktopSubmitBtn" type="button" class="w-full py-3 rounded-xl bg-[#4F46E5] text-white font-bold text-sm hover:bg-indigo-700 transition active:scale-[0.99]">
+            Nộp bài
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Sheet / Drawer for Question Palette -->
+  <div id="paletteDrawer" class="hidden fixed inset-0 z-40 lg:hidden">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]"></div>
+    <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl border-t border-[#E2E8F0] p-5 max-h-[82vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-extrabold text-base text-[#0F172A]">Bảng điều hướng câu hỏi</h3>
+        <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobilePalette" class="grid grid-cols-6 gap-2 overflow-y-auto pb-4"></div>
+    </div>
+  </div>
+
+  <!-- Confirm Submit Modal (used in thi_thu mode) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[1px]">
+    <div class="bg-white border border-[#E2E8F0] rounded-2xl p-6 max-w-md w-full shadow-xl">
+      <h3 class="text-lg font-extrabold text-[#0F172A] mb-2">Xác nhận nộp bài</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="cancelSubmitBtn" type="button" class="px-4 py-2 rounded-xl border border-[#E2E8F0] text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Quay lại làm tiếp
+        </button>
+        <button id="confirmSubmitBtn" type="button" class="px-4 py-2 rounded-xl bg-[#4F46E5] text-white text-sm font-semibold hover:bg-indigo-700">
+          Nộp bài ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_META = {
+      mode: "luyen_tap", // "luyen_tap" hoặc "thi_thu"
+      subject_id: "triet-hoc-mac-lenin",
+      subject_name: "Triết học Mác – Lênin",
+      exam_id: "lt-triet-hoc-mac-lenin-phan-2",
+      exam_title: "Hỏi đáp Triết học Mác – Lênin (Phần 2)",
+      time_limit_min: 45
+    };
+
+    const QUESTIONS = [
+      {
+        id: 542,
+        question: "Câu 542. Theo triết học Mác – Lênin, tồn tại xã hội là gì?",
+        options: [
+          "Toàn bộ quan điểm và tư tưởng của các giai cấp trong xã hội.",
+          "Toàn bộ giá trị văn hóa tinh thần của xã hội.",
+          "Toàn bộ sinh hoạt vật chất và những điều kiện sinh hoạt vật chất của xã hội.",
+          "Toàn bộ thiết chế chính trị và pháp luật của xã hội."
+        ],
+        answer: 2,
+        explanation: "Tồn tại xã hội là toàn bộ sinh hoạt vật chất và những điều kiện sinh hoạt vật chất của xã hội."
+      },
+      {
+        id: 543,
+        question: "Câu 543. Những quan hệ vật chất nào là cơ bản nhất trong tồn tại xã hội?",
+        options: [
+          "Quan hệ giữa các hình thái ý thức xã hội.",
+          "Quan hệ giữa con người với giới tự nhiên và giữa con người với con người.",
+          "Quan hệ giữa tâm lý xã hội và hệ tư tưởng.",
+          "Quan hệ giữa các học thuyết triết học và khoa học."
+        ],
+        answer: 1,
+        explanation: "Các quan hệ vật chất cơ bản nhất trong tồn tại xã hội là quan hệ giữa con người với giới tự nhiên và quan hệ giữa con người với con người (quan hệ sản xuất)."
+      },
+      {
+        id: 544,
+        question: "Câu 544. Các yếu tố cơ bản của tồn tại xã hội bao gồm những gì?",
+        options: [
+          "Lực lượng sản xuất, quan hệ sản xuất và kiến trúc thượng tầng.",
+          "Điều kiện tự nhiên, ý thức chính trị và ý thức pháp quyền.",
+          "Phương thức sản xuất vật chất, điều kiện tự nhiên, hoàn cảnh địa lý, dân số và mật độ dân số.",
+          "Tâm lý xã hội, hệ tư tưởng và các thiết chế xã hội."
+        ],
+        answer: 2,
+        explanation: "Tồn tại xã hội gồm 3 yếu tố cơ bản: phương thức sản xuất vật chất, điều kiện tự nhiên - hoàn cảnh địa lý, dân số và mật độ dân số."
+      },
+      {
+        id: 545,
+        question: "Câu 545. Trong các yếu tố của tồn tại xã hội, yếu tố nào là cơ bản nhất?",
+        options: [
+          "Dân số và mật độ dân số.",
+          "Hoàn cảnh địa lý.",
+          "Phương thức sản xuất vật chất.",
+          "Điều kiện tự nhiên."
+        ],
+        answer: 2,
+        explanation: "Phương thức sản xuất vật chất là yếu tố cơ bản nhất, giữ vai trò quyết định sự tồn tại và phát triển của xã hội."
+      },
+      {
+        id: 546,
+        question: "Câu 546. Theo quan điểm duy vật lịch sử, phương thức sản xuất đời sống vật chất quyết định những quá trình nào?",
+        options: [
+          "Các quá trình sinh hoạt xã hội, chính trị và tinh thần nói chung.",
+          "Các quá trình sinh học của con người là chủ yếu.",
+          "Các quá trình sinh hoạt chính trị nhưng không quyết định đời sống tinh thần.",
+          "Các quá trình biến đổi tự nhiên, không liên quan đến đời sống xã hội."
+        ],
+        answer: 0,
+        explanation: "C. Mác khẳng định phương thức sản xuất đời sống vật chất quyết định các quá trình sinh hoạt xã hội, chính trị và tinh thần nói chung."
+      },
+      {
+        id: 547,
+        question: "Câu 547. Theo triết học Mác – Lênin, ý thức xã hội là gì?",
+        options: [
+          "Mặt tinh thần của đời sống xã hội, là bộ phận hợp thành của văn hóa tinh thần xã hội.",
+          "Mặt vật chất của đời sống xã hội, bao gồm các điều kiện sinh hoạt vật chất.",
+          "Hệ thống các quan hệ kinh tế hợp thành cơ cấu kinh tế của xã hội.",
+          "Tổng số những hành vi sản xuất của các cá nhân trong xã hội."
+        ],
+        answer: 0,
+        explanation: "Ý thức xã hội là mặt tinh thần của đời sống xã hội, là bộ phận hợp thành của văn hóa tinh thần xã hội."
+      },
+      {
+        id: 548,
+        question: "Câu 548. Ý thức xã hội phản ánh tồn tại xã hội như thế nào?",
+        options: [
+          "Bằng sự sao chép thụ động, bất động các điều kiện vật chất.",
+          "Bằng quá trình tự phát triển hoàn toàn tách khỏi hiện thực xã hội.",
+          "Thông qua một quá trình biện chứng phức tạp, gắn với hoạt động tích cực của con người.",
+          "Chỉ thông qua sự phản ánh trực tiếp của các giác quan."
+        ],
+        answer: 2,
+        explanation: "Sự phản ánh tồn tại xã hội của ý thức xã hội là quá trình biện chứng phức tạp, tích cực và sáng tạo, không phải sao chép thụ động."
+      },
+      {
+        id: 549,
+        question: "Câu 549. Ý thức cá nhân được hiểu là gì?",
+        options: [
+          "Hệ thống tư tưởng chung của một giai cấp.",
+          "Toàn bộ tâm trạng phổ biến của một cộng đồng.",
+          "Thế giới tinh thần của những cá nhân riêng lẻ, cụ thể.",
+          "Hệ thống lý luận của một thời đại lịch sử."
+        ],
+        answer: 2,
+        explanation: "Ý thức cá nhân là thế giới tinh thần của những con người riêng lẻ, cụ thể."
+      },
+      {
+        id: 550,
+        question: "Câu 550. Mối quan hệ giữa ý thức cá nhân và ý thức xã hội được hiểu như thế nào?",
+        options: [
+          "Hoàn toàn đồng nhất về nội dung và trình độ phản ánh.",
+          "Tồn tại biệt lập, không có sự tác động qua lại.",
+          "Ý thức cá nhân luôn đại diện đầy đủ cho ý thức của toàn xã hội.",
+          "Có quan hệ hữu cơ, biện chứng nhưng vẫn có sự khác nhau tương đối."
+        ],
+        answer: 3,
+        explanation: "Ý thức xã hội và ý thức cá nhân thống nhất hữu cơ, biện chứng với nhau nhưng không đồng nhất hoàn toàn."
+      },
+      {
+        id: 551,
+        question: "Câu 551. Xét theo trình độ phản ánh, ý thức xã hội được phân chia thành những loại nào?",
+        options: [
+          "Ý thức xã hội thông thường và ý thức lý luận.",
+          "Ý thức tôn giáo và ý thức triết học.",
+          "Ý thức chính trị và ý thức pháp quyền.",
+          "Ý thức đạo đức và ý thức thẩm mỹ."
+        ],
+        answer: 0,
+        explanation: "Xét theo trình độ phản ánh, ý thức xã hội gồm ý thức xã hội thông thường và ý thức lý luận (ý thức khoa học)."
+      },
+      {
+        id: 552,
+        question: "Câu 552. Ý thức xã hội thông thường là gì?",
+        options: [
+          "Những tri thức, quan niệm hình thành trực tiếp trong sinh hoạt hằng ngày, chưa được hệ thống hóa và khái quát hóa.",
+          "Những quan điểm chính trị được trình bày thành cương lĩnh.",
+          "Những lý thuyết khoa học đã được xây dựng thành hệ thống.",
+          "Những học thuyết phản ánh các quy luật vận động của xã hội."
+        ],
+        answer: 0,
+        explanation: "Ý thức xã hội thông thường gồm những tri thức, quan niệm hình thành trực tiếp trong hoạt động hằng ngày, chưa được hệ thống hóa, khái quát hóa."
+      },
+      {
+        id: 553,
+        question: "Câu 553. Ý thức lý luận được hình thành như thế nào?",
+        options: [
+          "Thông qua việc duy trì nguyên vẹn các phong tục truyền thống.",
+          "Thông qua tổng hợp, hệ thống hóa và khái quát hóa các tư tưởng, quan điểm thành học thuyết xã hội.",
+          "Thông qua việc tích lũy các cảm xúc cá nhân mà không cần khái quát.",
+          "Thông qua sự hình thành tự phát của thói quen sinh hoạt."
+        ],
+        answer: 1,
+        explanation: "Ý thức lý luận là những tư tưởng, quan điểm được tổng hợp, hệ thống hóa và khái quát hóa thành các học thuyết xã hội."
+      },
+      {
+        id: 554,
+        question: "Câu 554. So với ý thức lý luận, ý thức xã hội thông thường có đặc điểm gì?",
+        options: [
+          "Không có vai trò đối với sự hình thành ý thức lý luận.",
+          "Luôn phản ánh sâu sắc hơn bản chất và quy luật xã hội.",
+          "Có trình độ phản ánh cao hơn và tính hệ thống chặt chẽ hơn.",
+          "Có trình độ phản ánh thấp hơn nhưng phong phú hơn."
+        ],
+        answer: 3,
+        explanation: "Ý thức xã hội thông thường tuy có trình độ phản ánh thấp hơn ý thức lý luận nhưng lại rất phong phú, sinh động và gần gũi với đời sống."
+      },
+      {
+        id: 555,
+        question: "Câu 555. Vai trò của tri thức kinh nghiệm trong ý thức xã hội thông thường là gì?",
+        options: [
+          "Là yếu tố thay thế hoàn toàn cho các học thuyết khoa học.",
+          "Là yếu tố cản trở mọi sự phát triển của tư duy lý luận.",
+          "Là chất liệu, cơ sở và tiền đề quan trọng để hình thành ý thức lý luận.",
+          "Là kết quả chỉ có được sau khi xây dựng hệ thống lý luận."
+        ],
+        answer: 2,
+        explanation: "Những tri thức kinh nghiệm phong phú trong ý thức thông thường là chất liệu, cơ sở và tiền đề quan trọng để hình thành các lý thuyết khoa học."
+      },
+      {
+        id: 556,
+        question: "Câu 556. Câu tục ngữ “Mau sao thì nắng, vắng sao thì mưa” là biểu hiện chủ yếu của loại ý thức nào xét theo trình độ phản ánh?",
+        options: [
+          "Ý thức xã hội thông thường.",
+          "Ý thức lý luận.",
+          "Ý thức pháp quyền.",
+          "Ý thức chính trị."
+        ],
+        answer: 0,
+        explanation: "Đây là kinh nghiệm dân gian hình thành trực tiếp từ quan sát đời sống hằng ngày, thuộc ý thức xã hội thông thường."
+      },
+      {
+        id: 557,
+        question: "Câu 557. Xét theo kết cấu gồm tâm lý xã hội và hệ tư tưởng xã hội, yếu tố nào bao gồm tình cảm, tâm trạng, thói quen, phong tục và tập quán?",
+        options: [
+          "Tâm lý xã hội.",
+          "Ý thức pháp quyền.",
+          "Ý thức lý luận.",
+          "Hệ tư tưởng xã hội."
+        ],
+        answer: 0,
+        explanation: "Tâm lý xã hội bao gồm tình cảm, ước muốn, thói quen, tập quán... hình thành dưới tác động trực tiếp của đời sống hằng ngày."
+      },
+      {
+        id: 558,
+        question: "Câu 558. Tâm lý xã hội hình thành chủ yếu bằng con đường nào?",
+        options: [
+          "Tự phát, dưới tác động trực tiếp của đời sống hằng ngày.",
+          "Thông qua xây dựng các học thuyết có hệ thống.",
+          "Thông qua việc khái quát các quy luật khoa học.",
+          "Thông qua việc ban hành các quy phạm pháp luật."
+        ],
+        answer: 0,
+        explanation: "Tâm lý xã hội hình thành một cách tự phát dưới ảnh hưởng trực tiếp của điều kiện sinh hoạt hằng ngày."
+      },
+      {
+        id: 559,
+        question: "Câu 559. Hạn chế của tâm lý xã hội so với ý thức lý luận là gì?",
+        options: [
+          "Không biểu hiện nhu cầu và tình cảm của con người.",
+          "Không thể phản ánh bất kỳ mặt nào của đời sống xã hội.",
+          "Không có khả năng tác động đến việc tiếp nhận hệ tư tưởng.",
+          "Chưa đủ khả năng vạch ra những mối liên hệ bản chất, tất yếu, mang tính quy luật của xã hội."
+        ],
+        answer: 3,
+        explanation: "Tâm lý xã hội mới dừng ở phản ánh trực tiếp, chưa thể vạch ra đầy đủ các mối liên hệ bản chất, tất yếu, mang tính quy luật."
+      },
+      {
+        id: 560,
+        question: "Câu 560. Hệ tư tưởng xã hội là gì?",
+        options: [
+          "Hệ thống những điều kiện sinh hoạt vật chất của con người.",
+          "Toàn bộ các hành vi ứng xử riêng lẻ của cá nhân.",
+          "Tổng hợp những cảm xúc và thói quen tự phát trong đời sống hằng ngày.",
+          "Trình độ phát triển cao hơn của ý thức xã hội, là sự nhận thức lý luận về tồn tại xã hội."
+        ],
+        answer: 3,
+        explanation: "Hệ tư tưởng là giai đoạn phát triển cao hơn của ý thức xã hội, là sự nhận thức lý luận về tồn tại xã hội."
+      },
+      {
+        id: 561,
+        question: "Câu 561. Căn cứ vào tính đúng đắn của sự phản ánh hiện thực xã hội, hệ tư tưởng được phân thành những loại nào?",
+        options: [
+          "Hệ tư tưởng cá nhân và hệ tư tưởng cộng đồng.",
+          "Hệ tư tưởng khoa học và hệ tư tưởng không khoa học.",
+          "Hệ tư tưởng truyền thống và hệ tư tưởng hiện đại.",
+          "Hệ tư tưởng chính trị và hệ tư tưởng pháp quyền."
+        ],
+        answer: 1,
+        explanation: "Hệ tư tưởng gồm hai loại: hệ tư tưởng khoa học (phản ánh chính xác, khách quan) và hệ tư tưởng không khoa học."
+      },
+      {
+        id: 562,
+        question: "Câu 562. Đặc điểm của hệ tư tưởng khoa học là gì?",
+        options: [
+          "Được hình thành hoàn toàn tự phát từ các thói quen.",
+          "Chỉ ghi nhận những biểu hiện bề ngoài của đời sống xã hội.",
+          "Phản ánh khách quan, chính xác các quan hệ, quá trình và hiện tượng xã hội.",
+          "Phản ánh các quan hệ vật chất dưới hình thức hư ảo."
+        ],
+        answer: 2,
+        explanation: "Hệ tư tưởng khoa học phản ánh chính xác, khách quan các mối quan hệ vật chất và quy luật vận động của xã hội."
+      },
+      {
+        id: 563,
+        question: "Câu 563. Tâm lý xã hội tác động đến hệ tư tưởng xã hội như thế nào?",
+        options: [
+          "Không ảnh hưởng đến quá trình tiếp nhận hệ tư tưởng.",
+          "Chỉ có thể thúc đẩy việc tiếp nhận mọi hệ tư tưởng.",
+          "Có thể thúc đẩy hoặc cản trở sự hình thành và tiếp nhận hệ tư tưởng.",
+          "Quyết định tuyệt đối nội dung của mọi hệ tư tưởng."
+        ],
+        answer: 2,
+        explanation: "Tâm lý xã hội tạo ra môi trường thuận lợi hoặc lực cản đối với sự hình thành và tiếp nhận một hệ tư tưởng."
+      },
+      {
+        id: 564,
+        question: "Câu 564. Hệ tư tưởng khoa học có thể tác động đến tâm lý xã hội như thế nào?",
+        options: [
+          "Bổ sung hàm lượng trí tuệ và thúc đẩy tâm lý xã hội phát triển tích cực.",
+          "Làm cho tâm lý xã hội không còn chịu ảnh hưởng của đời sống vật chất.",
+          "Thay thế hoàn toàn mọi tình cảm, tập quán của con người.",
+          "Chỉ làm tăng tính tự phát của tâm lý xã hội."
+        ],
+        answer: 0,
+        explanation: "Hệ tư tưởng khoa học làm tăng thêm yếu tố trí tuệ cho tâm lý xã hội, định hướng tâm lý xã hội phát triển lành mạnh, tích cực."
+      },
+      {
+        id: 565,
+        question: "Câu 565. Vì sao ý thức xã hội mang tính giai cấp trong xã hội có giai cấp?",
+        options: [
+          "Vì sự khác nhau về năng lực sinh học quyết định ý thức của các giai cấp.",
+          "Vì ý thức của mỗi giai cấp tồn tại độc lập với đời sống vật chất.",
+          "Vì các giai cấp có điều kiện vật chất, lợi ích và địa vị xã hội khác nhau.",
+          "Vì mọi giai cấp có cùng điều kiện sinh hoạt và lợi ích."
+        ],
+        answer: 2,
+        explanation: "Do các giai cấp khác nhau có điều kiện sinh hoạt vật chất, địa vị kinh tế và lợi ích khác nhau nên ý thức xã hội của họ cũng khác nhau."
+      },
+      {
+        id: 566,
+        question: "Câu 566. Tính giai cấp của ý thức xã hội biểu hiện ở đâu?",
+        options: [
+          "Chỉ ở ý thức cá nhân, không biểu hiện ở ý thức xã hội.",
+          "Ở cả tâm lý xã hội và hệ tư tưởng xã hội.",
+          "Chỉ ở tâm lý xã hội.",
+          "Chỉ ở hệ tư tưởng xã hội."
+        ],
+        answer: 1,
+        explanation: "Tính giai cấp của ý thức xã hội biểu hiện ở cả trình độ tâm lý xã hội lẫn hệ tư tưởng xã hội."
+      },
+      {
+        id: 567,
+        question: "Câu 567. Tính giai cấp của ý thức xã hội thể hiện rõ rệt và sâu sắc hơn ở trình độ nào?",
+        options: [
+          "Tâm lý xã hội.",
+          "Thói quen sinh hoạt cá nhân.",
+          "Hệ tư tưởng xã hội.",
+          "Tâm trạng nhất thời của cộng đồng."
+        ],
+        answer: 2,
+        explanation: "Tính giai cấp thể hiện rõ nét và sâu sắc nhất ở trình độ hệ tư tưởng xã hội, vì đây là sự khái quát lý luận về lợi ích giai cấp."
+      },
+      {
+        id: 568,
+        question: "Câu 568. Theo C. Mác và Ph. Ăngghen, trong xã hội có giai cấp, hệ tư tưởng thống trị là hệ tư tưởng của lực lượng nào?",
+        options: [
+          "Tầng lớp có trình độ học vấn cao nhất.",
+          "Giai cấp thống trị.",
+          "Giai cấp có số lượng đông nhất.",
+          "Giai cấp có truyền thống lịch sử lâu đời nhất."
+        ],
+        answer: 1,
+        explanation: "Những tư tưởng của giai cấp thống trị là những tư tưởng thống trị trong mỗi thời đại."
+      },
+      {
+        id: 569,
+        question: "Câu 569. Sự đa dạng của các hình thái ý thức xã hội được quy định chủ yếu bởi yếu tố nào?",
+        options: [
+          "Sự phân chia các ngành khoa học tự nhiên.",
+          "Số lượng các học thuyết triết học trong lịch sử.",
+          "Sự khác biệt sinh học giữa các cá nhân.",
+          "Tính nhiều mặt, phong phú và đa dạng của đời sống xã hội."
+        ],
+        answer: 3,
+        explanation: "Do đời sống xã hội vốn phong phú, nhiều mặt nên sự phản ánh nó bằng ý thức xã hội cũng đa dạng thành nhiều hình thái khác nhau."
+      },
+      {
+        id: 570,
+        question: "Câu 570. Hình thái ý thức xã hội nào phản ánh quan hệ giữa các giai cấp, dân tộc, quốc gia và thái độ đối với quyền lực nhà nước?",
+        options: [
+          "Ý thức đạo đức.",
+          "Ý thức chính trị.",
+          "Ý thức thẩm mỹ.",
+          "Ý thức tôn giáo."
+        ],
+        answer: 1,
+        explanation: "Ý thức chính trị phản ánh các mối quan hệ kinh tế biểu hiện qua quan hệ giữa các giai cấp, dân tộc, quốc gia và thái độ đối với quyền lực nhà nước."
+      },
+      {
+        id: 571,
+        question: "Câu 571. Hệ tư tưởng nào giữ vai trò chủ đạo trong đời sống tinh thần của xã hội theo giáo trình Triết học Mác – Lênin?",
+        options: [
+          "Hệ tư tưởng chính trị.",
+          "Hệ tư tưởng tôn giáo.",
+          "Hệ tư tưởng đạo đức.",
+          "Hệ tư tưởng nghệ thuật."
+        ],
+        answer: 0,
+        explanation: "Hệ tư tưởng chính trị giữ vai trò chủ đạo, chi phối mạnh mẽ các hình thái ý thức xã hội khác."
+      },
+      {
+        id: 572,
+        question: "Câu 572. Ý thức pháp quyền phản ánh các quan hệ kinh tế của xã hội bằng phương thức nào?",
+        options: [
+          "Bằng các chuẩn mực thẩm mỹ.",
+          "Bằng ngôn ngữ pháp luật.",
+          "Bằng hình tượng nghệ thuật.",
+          "Bằng biểu tượng tín ngưỡng."
+        ],
+        answer: 1,
+        explanation: "Ý thức pháp quyền phản ánh các quan hệ kinh tế của xã hội bằng ngôn ngữ pháp luật (quy phạm pháp luật, quyền, nghĩa vụ)."
+      },
+      {
+        id: 573,
+        question: "Câu 573. Những quan điểm về quyền, nghĩa vụ của công dân và tính hợp pháp của hành vi thuộc hình thái ý thức xã hội nào?",
+        options: [
+          "Ý thức đạo đức.",
+          "Ý thức thẩm mỹ.",
+          "Ý thức pháp quyền.",
+          "Ý thức tôn giáo."
+        ],
+        answer: 2,
+        explanation: "Các quan niệm về quyền, nghĩa vụ, hợp pháp hay bất hợp pháp thuộc hình thái ý thức pháp quyền."
+      },
+      {
+        id: 574,
+        question: "Câu 574. Những quan niệm về thiện, ác, lương tâm và các chuẩn mực ứng xử thuộc hình thái ý thức xã hội nào?",
+        options: [
+          "Ý thức đạo đức.",
+          "Ý thức khoa học.",
+          "Ý thức chính trị.",
+          "Ý thức nghệ thuật."
+        ],
+        answer: 0,
+        explanation: "Ý thức đạo đức bao gồm những quan niệm về thiện, ác, tốt, xấu, lương tâm, trách nhiệm, nghĩa vụ và các quy tắc ứng xử."
+      },
+      {
+        id: 575,
+        question: "Câu 575. Trong kết cấu của ý thức đạo đức, yếu tố nào giữ vai trò quan trọng nhất theo giáo trình?",
+        options: [
+          "Nhận thức về các phạm trù đạo đức.",
+          "Lý tưởng đạo đức.",
+          "Tri thức về giá trị đạo đức.",
+          "Tình cảm đạo đức."
+        ],
+        answer: 3,
+        explanation: "Theo giáo trình Triết học Mác – Lênin, trong các yếu tố của ý thức đạo đức, tình cảm đạo đức giữ vai trò đặc biệt quan trọng."
+      },
+      {
+        id: 576,
+        question: "Câu 576. Nghệ thuật phản ánh hiện thực chủ yếu thông qua phương thức nào?",
+        options: [
+          "Hình tượng nghệ thuật.",
+          "Hệ thống quy phạm pháp luật.",
+          "Hệ thống các giáo lý tôn giáo.",
+          "Các khái niệm, phạm trù và quy luật khoa học."
+        ],
+        answer: 0,
+        explanation: "Nghệ thuật phản ánh thế giới hiện thực một cách sinh động, cụ thể thông qua hình tượng nghệ thuật."
+      },
+      {
+        id: 577,
+        question: "Câu 577. Ý thức nghệ thuật xuất hiện vào thời kỳ nào?",
+        options: [
+          "Sau khi ý thức pháp quyền đã hoàn thiện.",
+          "Đồng thời với sự xuất hiện của nhà nước.",
+          "Từ khi nền sản xuất công nghiệp hình thành.",
+          "Từ trước khi xã hội có sự phân chia giai cấp."
+        ],
+        answer: 3,
+        explanation: "Ý thức nghệ thuật (thẩm mỹ) ra đời rất sớm, ngay từ trước khi xã hội có sự phân chia giai cấp."
+      },
+      {
+        id: 578,
+        question: "Câu 578. Theo quan điểm của C. Mác và Ph. Ăngghen, bản chất của ý thức tôn giáo là gì?",
+        options: [
+          "Sự phản ánh chính xác các quy luật khách quan bằng lý thuyết khoa học.",
+          "Sự phản ánh hư ảo những sức mạnh tự nhiên và các lực lượng xã hội vào đầu óc con người.",
+          "Sự phản ánh các quan hệ kinh tế bằng ngôn ngữ pháp luật.",
+          "Sự lĩnh hội cái chung trong cái riêng bằng hình tượng nghệ thuật."
+        ],
+        answer: 1,
+        explanation: "Tôn giáo là sự phản ánh hư ảo vào đầu óc con người những lực lượng bên ngoài chi phối cuộc sống hằng ngày của họ."
+      },
+      {
+        id: 579,
+        question: "Câu 579. Ý thức tôn giáo gồm những bộ phận nào?",
+        options: [
+          "Ý thức triết học và ý thức khoa học.",
+          "Tình cảm đạo đức và lý tưởng chính trị.",
+          "Tâm lý xã hội và ý thức pháp quyền.",
+          "Tâm lý tôn giáo và hệ tư tưởng tôn giáo."
+        ],
+        answer: 3,
+        explanation: "Ý thức tôn giáo gồm hai bộ phận: tâm lý tôn giáo và hệ tư tưởng tôn giáo."
+      },
+      {
+        id: 580,
+        question: "Câu 580. Theo giáo trình Triết học Mác – Lênin, chức năng chủ yếu của ý thức tôn giáo là gì?",
+        options: [
+          "Chức năng nhận thức các quy luật tự nhiên bằng thực nghiệm.",
+          "Chức năng đền bù hư ảo.",
+          "Chức năng dự báo khoa học.",
+          "Chức năng điều chỉnh pháp luật."
+        ],
+        answer: 1,
+        explanation: "Chức năng chủ yếu của ý thức tôn giáo là chức năng đền bù hư ảo trước những bất lực hiện thực của con người."
+      },
+      {
+        id: 581,
+        question: "Câu 581. Ý thức khoa học phản ánh sự vận động và phát triển của hiện thực bằng phương thức nào?",
+        options: [
+          "Hình tượng nghệ thuật mang tính điển hình.",
+          "Những thói quen và kinh nghiệm chưa được khái quát.",
+          "Biểu tượng tín ngưỡng và hệ thống giáo lý.",
+          "Tư duy lôgích thông qua các khái niệm, phạm trù, quy luật và lý thuyết."
+        ],
+        answer: 3,
+        explanation: "Ý thức khoa học phản ánh hiện thực khách quan bằng tư duy lôgích thông qua hệ thống khái niệm, phạm trù, quy luật và lý thuyết."
+      },
+      {
+        id: 582,
+        question: "Câu 582. So với các ngành khoa học riêng lẻ, ý thức triết học có đặc trưng gì?",
+        options: [
+          "Cung cấp tri thức về thế giới như một chỉnh thể trên cơ sở khái quát các thành tựu nhận thức.",
+          "Chỉ nghiên cứu một mặt riêng biệt của giới tự nhiên.",
+          "Thay thế các ngành khoa học trong việc nghiên cứu mọi quy luật chuyên biệt.",
+          "Chỉ phản ánh kinh nghiệm trực tiếp của từng cá nhân."
+        ],
+        answer: 0,
+        explanation: "Ý thức triết học (đặc biệt là triết học Mác – Lênin) cung cấp bức tranh tổng quát về thế giới như một chỉnh thể."
+      },
+      {
+        id: 583,
+        question: "Câu 583. Theo chủ nghĩa duy vật lịch sử, mối quan hệ giữa tồn tại xã hội và ý thức xã hội là gì?",
+        options: [
+          "Tồn tại xã hội và ý thức xã hội luôn biến đổi đồng thời với tốc độ như nhau.",
+          "Tồn tại xã hội quyết định ý thức xã hội; ý thức xã hội có tính độc lập tương đối và tác động trở lại tồn tại xã hội.",
+          "Ý thức xã hội quyết định tồn tại xã hội; tồn tại xã hội chỉ phản ánh ý thức xã hội.",
+          "Tồn tại xã hội và ý thức xã hội không có sự tác động qua lại."
+        ],
+        answer: 1,
+        explanation: "Tồn tại xã hội quyết định ý thức xã hội, song ý thức xã hội có tính độc lập tương đối và có khả năng tác động trở lại tồn tại xã hội."
+      },
+      {
+        id: 584,
+        question: "Câu 584. Tồn tại xã hội quyết định những phương diện nào của ý thức xã hội?",
+        options: [
+          "Chỉ tốc độ truyền bá, không quyết định nội dung của ý thức xã hội.",
+          "Sự hình thành, nội dung và hình thức biểu hiện của ý thức xã hội.",
+          "Chỉ sự hình thành ban đầu của ý thức xã hội.",
+          "Chỉ nội dung, không quyết định hình thức biểu hiện của ý thức xã hội."
+        ],
+        answer: 1,
+        explanation: "Tồn tại xã hội quyết định sự ra đời, nội dung, bản chất và sự biến đổi của các hình thái ý thức xã hội."
+      },
+      {
+        id: 585,
+        question: "Câu 585. Một tập quán cũ vẫn được duy trì mặc dù điều kiện vật chất sinh ra nó đã thay đổi. Hiện tượng này thể hiện đặc điểm nào của ý thức xã hội?",
+        options: [
+          "Ý thức xã hội luôn biến đổi đồng thời với tồn tại xã hội.",
+          "Ý thức xã hội có thể vượt trước tồn tại xã hội.",
+          "Ý thức xã hội quyết định tuyệt đối tồn tại xã hội.",
+          "Ý thức xã hội thường lạc hậu hơn tồn tại xã hội."
+        ],
+        answer: 3,
+        explanation: "Đây là biểu hiện điển hình của tính độc lập tương đối: ý thức xã hội thường lạc hậu hơn tồn tại xã hội."
+      },
+      {
+        id: 586,
+        question: "Câu 586. Một trong những nguyên nhân khiến ý thức xã hội thường lạc hậu hơn tồn tại xã hội là gì?",
+        options: [
+          "Sự độc lập tuyệt đối của ý thức xã hội đối với các lợi ích giai cấp.",
+          "Sự phản ánh đầy đủ và tức thời mọi biến đổi của điều kiện vật chất.",
+          "Sự mất đi đồng thời của mọi tập quán khi kinh tế thay đổi.",
+          "Sức mạnh của thói quen, tập quán, truyền thống và tính bảo thủ của các hình thái ý thức xã hội."
+        ],
+        answer: 3,
+        explanation: "Do sức mạnh của thói quen, truyền thống, tập quán cũ và tính bảo thủ của một số hình thái ý thức xã hội nên chúng biến đổi chậm hơn tồn tại xã hội."
+      },
+      {
+        id: 587,
+        question: "Câu 587. Vì sao ý thức khoa học có thể vượt trước tồn tại xã hội?",
+        options: [
+          "Vì tư duy có thể tùy ý quyết định quy luật khách quan.",
+          "Vì có thể phản ánh đúng các mối liên hệ khách quan, tất yếu, bản chất của tồn tại xã hội.",
+          "Vì không cần dựa vào bất kỳ điều kiện hiện thực nào.",
+          "Vì mọi dự đoán chủ quan đều có thể trở thành hiện thực."
+        ],
+        answer: 1,
+        explanation: "Trong những điều kiện nhất định, tư tưởng khoa học tiên tiến có thể phản ánh đúng quy luật khách quan và dự báo trước xu hướng vận động."
+      },
+      {
+        id: 588,
+        question: "Câu 588. Việc chủ nghĩa Mác tiếp thu những thành tựu tư tưởng tiến bộ của các thời đại trước thể hiện đặc điểm nào của ý thức xã hội?",
+        options: [
+          "Tính phản ánh tự phát của tâm lý xã hội.",
+          "Tính kế thừa của ý thức xã hội.",
+          "Tính độc lập tuyệt đối của ý thức xã hội.",
+          "Tính lạc hậu của ý thức xã hội."
+        ],
+        answer: 1,
+        explanation: "Sự phát triển của ý thức xã hội luôn có tính kế thừa các giá trị tư tưởng từ các thời đại trước."
+      },
+      {
+        id: 589,
+        question: "Câu 589. Ý thức tôn giáo ở Tây Âu thời trung cổ chi phối mạnh mẽ triết học và nghệ thuật. Điều đó thể hiện nội dung nào?",
+        options: [
+          "Sự phủ nhận tính độc lập tương đối của ý thức xã hội.",
+          "Sự biến đổi đồng thời của mọi hình thái ý thức xã hội.",
+          "Sự đồng nhất giữa các hình thái ý thức xã hội.",
+          "Sự tác động qua lại giữa các hình thái ý thức xã hội."
+        ],
+        answer: 3,
+        explanation: "Các hình thái ý thức xã hội không tồn tại biệt lập mà luôn tác động qua lại lẫn nhau trong quá trình phát triển."
+      },
+      {
+        id: 590,
+        question: "Câu 590. Mức độ tác động trở lại của ý thức xã hội đối với tồn tại xã hội phụ thuộc vào những yếu tố nào?",
+        options: [
+          "Điều kiện lịch sử cụ thể, trình độ phản ánh, sức lan tỏa của tư tưởng và vai trò của giai cấp đại diện cho tư tưởng đó.",
+          "Chỉ số lượng người tiếp nhận tư tưởng, không phụ thuộc nội dung tư tưởng.",
+          "Chỉ trình độ phát triển kinh tế, không phụ thuộc vai trò của các chủ thể xã hội.",
+          "Chỉ thời gian tồn tại của tư tưởng, không phụ thuộc hoàn cảnh lịch sử."
+        ],
+        answer: 0,
+        explanation: "Sự tác động trở lại phụ thuộc vào điều kiện lịch sử, tính chất của tư tưởng (tiến bộ hay lạc hậu), mức độ thâm nhập vào quần chúng và vai trò của giai cấp đại diện."
+      },
+      {
+        id: 591,
+        question: "Câu 591. Ý nghĩa phương pháp luận của mối quan hệ giữa tồn tại xã hội và ý thức xã hội là gì?",
+        options: [
+          "Chỉ phát triển kinh tế và xem nhẹ công tác giáo dục tư tưởng.",
+          "Dùng biện pháp hành chính để xóa bỏ ngay mọi tập quán cũ.",
+          "Tôn trọng điều kiện vật chất khách quan, đồng thời phát huy vai trò tích cực của ý thức xã hội tiến bộ.",
+          "Chỉ cải tạo đời sống tinh thần mà không cần thay đổi điều kiện vật chất."
+        ],
+        answer: 2,
+        explanation: "Cần xuất phát từ tồn tại xã hội khách quan để giải thích đời sống tinh thần, đồng thời phát huy vai trò của tư tưởng khoa học, tiến bộ trong cải tạo xã hội."
+      },
+      {
+        id: 592,
+        question: "Câu 592. Theo triết học Mác – Lênin, con người là thực thể như thế nào?",
+        options: [
+          "Thực thể thuần túy sinh học.",
+          "Thực thể xã hội tách biệt với giới tự nhiên.",
+          "Thực thể sinh học – xã hội.",
+          "Thực thể thuần túy tinh thần."
+        ],
+        answer: 2,
+        explanation: "Triết học Mác – Lênin quan niệm con người là một thực thể sinh học – xã hội thống nhất."
+      },
+      {
+        id: 593,
+        question: "Câu 593. Phương diện sinh học của con người được hiểu như thế nào?",
+        options: [
+          "Con người là sản phẩm của giới tự nhiên và chịu sự chi phối của các quy luật sinh học.",
+          "Con người có bản chất được quyết định hoàn toàn bởi bản năng sinh học.",
+          "Con người chỉ chịu sự chi phối của các quan hệ chính trị và pháp luật.",
+          "Con người không còn chịu tác động của các quy luật tự nhiên khi xã hội hình thành."
+        ],
+        answer: 0,
+        explanation: "Về phương diện sinh học, con người là sản phẩm tiến hóa của giới tự nhiên, tồn tại tuân theo các quy luật sinh học."
+      },
+      {
+        id: 594,
+        question: "Câu 594. Theo C. Mác, giới tự nhiên có quan hệ như thế nào với con người?",
+        options: [
+          "Là môi trường tồn tại biệt lập với đời sống con người.",
+          "Là thân thể vô cơ của con người.",
+          "Là sản phẩm thuần túy của ý thức con người.",
+          "Là yếu tố chỉ có ý nghĩa đối với động vật."
+        ],
+        answer: 1,
+        explanation: "C. Mác viết: 'Giới tự nhiên là thân thể vô cơ của con người'."
+      },
+      {
+        id: 595,
+        question: "Câu 595. Hoạt động xã hội quan trọng nhất của con người là gì?",
+        options: [
+          "Hoạt động giải trí.",
+          "Hoạt động tín ngưỡng.",
+          "Lao động sản xuất.",
+          "Hoạt động thưởng thức nghệ thuật."
+        ],
+        answer: 2,
+        explanation: "Lao động sản xuất vật chất là hoạt động xã hội cơ bản và quan trọng nhất của con người."
+      },
+      {
+        id: 596,
+        question: "Câu 596. Lao động giữ vai trò gì đối với quá trình hình thành và phát triển con người?",
+        options: [
+          "Là hoạt động chỉ xuất hiện sau khi con người đã phát triển hoàn thiện.",
+          "Chỉ làm thay đổi giới tự nhiên, không làm biến đổi bản thân con người.",
+          "Là điều kiện tiên quyết, cần thiết và chủ yếu đối với sự hình thành, phát triển con người về cả phương diện sinh học và xã hội.",
+          "Chỉ là phương tiện thỏa mãn nhu cầu sinh học, không liên quan đến đời sống xã hội."
+        ],
+        answer: 2,
+        explanation: "Lao động là điều kiện tiên quyết, chủ yếu quyết định sự hình thành và phát triển của con người về cả phương diện sinh học và xã hội."
+      },
+      {
+        id: 597,
+        question: "Câu 597. Theo triết học Mác – Lênin, con người bắt đầu tự phân biệt với con vật từ khi nào?",
+        options: [
+          "Từ khi hình thành các hệ thống tôn giáo.",
+          "Từ khi xuất hiện các nhà nước đầu tiên.",
+          "Từ khi bắt đầu sản xuất ra những tư liệu sinh hoạt của mình.",
+          "Từ khi có chữ viết và các học thuyết triết học."
+        ],
+        answer: 2,
+        explanation: "Con người bắt đầu tự phân biệt với súc vật ngay từ khi con người bắt đầu sản xuất ra những tư liệu sinh hoạt của mình."
+      },
+      {
+        id: 598,
+        question: "Câu 598. Sự khác biệt căn bản giữa xã hội loài người và đời sống của các loài vật được triết học Mác – Lênin xác định trên cơ sở nào?",
+        options: [
+          "Hoạt động sản xuất vật chất của con người.",
+          "Sự khác biệt về kích thước cơ thể.",
+          "Khả năng sử dụng các tín hiệu bản năng.",
+          "Khả năng thích nghi sinh học với môi trường."
+        ],
+        answer: 0,
+        explanation: "Điểm khác biệt căn bản giữa con người và con vật là con người biết lao động sản xuất ra tư liệu sinh hoạt."
+      },
+      {
+        id: 599,
+        question: "Câu 599. Những hoạt động nào tạo điều kiện cho ngôn ngữ và tư duy của con người hình thành, phát triển?",
+        options: [
+          "Di truyền và tiến hóa sinh học đơn thuần.",
+          "Lao động và giao tiếp xã hội.",
+          "Sự chiêm nghiệm biệt lập khỏi đời sống xã hội.",
+          "Hoạt động bản năng và phản xạ không điều kiện."
+        ],
+        answer: 1,
+        explanation: "Lao động và giao tiếp xã hội là động lực trực tiếp làm hình thành, phát triển ngôn ngữ và tư duy trừu tượng của con người."
+      },
+      {
+        id: 600,
+        question: "Câu 600. Hạn chế cơ bản trong quan niệm của Phoiơbắc về con người là gì?",
+        options: [
+          "Đề cao vai trò quyết định của sản xuất vật chất trong mọi quan hệ xã hội.",
+          "Xem xét con người trừu tượng, tách khỏi điều kiện lịch sử cụ thể và hoạt động thực tiễn.",
+          "Không thừa nhận con người là một thực thể sinh học.",
+          "Xem xét con người trên cơ sở tổng hòa các quan hệ xã hội hiện thực."
+        ],
+        answer: 1,
+        explanation: "Phoiơbắc chỉ nhìn thấy con người sinh học trừu tượng, phi lịch sử, tách rời khỏi hoạt động thực tiễn và các quan hệ xã hội."
+      },
+      {
+        id: 601,
+        question: "Câu 601. Theo chủ nghĩa Mác, con người là sản phẩm của những quá trình nào?",
+        options: [
+          "Chỉ sự phát triển của các học thuyết tư tưởng.",
+          "Chỉ sự tiến hóa sinh học của giới tự nhiên.",
+          "Chỉ những tác động từ môi trường xã hội hiện tại.",
+          "Sự phát triển lâu dài của giới tự nhiên, lịch sử xã hội và hoạt động của chính bản thân con người."
+        ],
+        answer: 3,
+        explanation: "Con người vừa là sản phẩm của giới tự nhiên, vừa là sản phẩm của lịch sử xã hội và chính hoạt động của bản thân con người."
+      },
+      {
+        id: 602,
+        question: "Câu 602. Vì sao con người vừa là sản phẩm, vừa là chủ thể của lịch sử?",
+        options: [
+          "Vì con người chịu sự quy định của điều kiện lịch sử, đồng thời thông qua lao động và sáng tạo để cải biến những điều kiện đó.",
+          "Vì lịch sử hoàn toàn quyết định con người và con người không thể tác động trở lại.",
+          "Vì con người có thể tạo ra lịch sử không phụ thuộc điều kiện khách quan.",
+          "Vì lịch sử xã hội chỉ là sự tiếp nối của quá trình tiến hóa sinh học."
+        ],
+        answer: 0,
+        explanation: "Con người chịu sự tác động của các điều kiện lịch sử nhưng cũng chính con người bằng hoạt động thực tiễn làm ra lịch sử."
+      },
+      {
+        id: 603,
+        question: "Câu 603. Hoạt động lịch sử đầu tiên có ý nghĩa sáng tạo, giúp con người tách khỏi các động vật khác là gì?",
+        options: [
+          "Chế tạo công cụ lao động và tiến hành lao động sản xuất.",
+          "Hình thành các học thuyết đạo đức.",
+          "Xây dựng các thiết chế chính trị.",
+          "Thiết lập các hệ thống chữ viết."
+        ],
+        answer: 0,
+        explanation: "Hoạt động lịch sử đầu tiên của con người là chế tạo công cụ lao động và tiến hành lao động sản xuất."
+      },
+      {
+        id: 604,
+        question: "Câu 604. Khi sáng tạo lịch sử, con người phải dựa trên cơ sở nào?",
+        options: [
+          "Các quy luật sinh học mà không cần xét đến quy luật xã hội.",
+          "Những mục tiêu cá nhân tách khỏi mọi quan hệ xã hội.",
+          "Ý muốn chủ quan không phụ thuộc vào điều kiện thực tế.",
+          "Những tiền đề, điều kiện do các thế hệ trước để lại trong hoàn cảnh mới."
+        ],
+        answer: 3,
+        explanation: "Con người làm ra lịch sử nhưng không theo ý muốn tùy tiện mà trên cơ sở những điều kiện lịch sử do quá khứ để lại."
+      },
+      {
+        id: 605,
+        question: "Câu 605. So với môi trường tự nhiên, môi trường xã hội có vai trò như thế nào đối với sự hình thành bản chất xã hội của con người?",
+        options: [
+          "Không có tác động nếu con người đã có đầy đủ tiền đề sinh học.",
+          "Chỉ có vai trò sau khi bản chất xã hội đã hình thành hoàn chỉnh.",
+          "Chỉ có ảnh hưởng gián tiếp, không đáng kể.",
+          "Có ảnh hưởng trực tiếp và quyết định."
+        ],
+        answer: 3,
+        explanation: "Môi trường xã hội có ảnh hưởng trực tiếp và quyết định đối với việc hình thành bản chất xã hội của con người."
+      },
+      {
+        id: 606,
+        question: "Câu 606. C. Mác khẳng định trong tính hiện thực của nó, bản chất con người là gì?",
+        options: [
+          "Tổng hợp các nhu cầu vật chất và bản năng tự nhiên.",
+          "Tổng cộng những đặc điểm sinh học của cá nhân.",
+          "Tổng số những tri thức mà cá nhân tiếp thu được.",
+          "Tổng hòa những quan hệ xã hội."
+        ],
+        answer: 3,
+        explanation: "Luận điểm nổi tiếng của C. Mác: 'Trong tính hiện thực của nó, bản chất con người là tổng hòa những quan hệ xã hội'."
+      },
+      {
+        id: 607,
+        question: "Câu 607. Tại sao bản chất con người không phải là một cái bất biến?",
+        options: [
+          "Vì bản chất con người chỉ phụ thuộc vào đặc điểm di truyền.",
+          "Vì bản chất con người do ý muốn cá nhân tùy ý xác định.",
+          "Vì các quan hệ xã hội hình thành nên bản chất con người luôn có sự vận động, biến đổi.",
+          "Vì con người không có những quan hệ xã hội tương đối ổn định."
+        ],
+        answer: 2,
+        explanation: "Vì các quan hệ xã hội luôn vận động và biến đổi theo lịch sử nên bản chất con người cũng không cố định, bất biến."
+      },
+      {
+        id: 608,
+        question: "Câu 608. Mối quan hệ giữa phương diện sinh học và phương diện xã hội của con người được hiểu như thế nào?",
+        options: [
+          "Hai phương diện tồn tại độc lập và không ảnh hưởng lẫn nhau.",
+          "Phương diện xã hội loại bỏ hoàn toàn các nhu cầu sinh học.",
+          "Phương diện sinh học quyết định tuyệt đối mọi quan hệ xã hội.",
+          "Phương diện sinh học là tiền đề để phương diện xã hội tồn tại, phát triển; hai phương diện gắn bó với nhau."
+        ],
+        answer: 3,
+        explanation: "Phương diện sinh học là cơ sở, tiền đề tự nhiên để phương diện xã hội tồn tại và phát triển; hai mặt hòa quyện chặt chẽ với nhau."
+      },
+      {
+        id: 609,
+        question: "Câu 609. Khi đánh giá bản chất của một con người cụ thể, cần tuân thủ yêu cầu nào?",
+        options: [
+          "Đặt người đó trong tổng thể các quan hệ xã hội và điều kiện lịch sử cụ thể.",
+          "Chỉ căn cứ vào một biểu hiện hành vi nhất thời.",
+          "Chỉ căn cứ vào nguồn gốc gia đình và đặc điểm sinh học.",
+          "Chỉ xem xét kết quả lao động mà bỏ qua các quan hệ xã hội khác."
+        ],
+        answer: 0,
+        explanation: "Muốn hiểu đúng con người phải đặt họ trong tổng thể các quan hệ xã hội và hoàn cảnh lịch sử cụ thể."
+      },
+      {
+        id: 610,
+        question: "Câu 610. Theo C. Mác, thực chất của hiện tượng tha hóa con người là gì?",
+        options: [
+          "Sự phát triển của năng lực tư duy trừu tượng.",
+          "Lao động của con người bị tha hóa.",
+          "Sự đa dạng hóa các quan hệ giao tiếp.",
+          "Sự thay đổi về nhu cầu sinh học."
+        ],
+        answer: 1,
+        explanation: "Theo C. Mác, thực chất của hiện tượng tha hóa con người là lao động của con người bị tha hóa."
+      },
+      {
+        id: 611,
+        question: "Câu 611. Thực chất của lao động bị tha hóa được biểu hiện như thế nào?",
+        options: [
+          "Quá trình và sản phẩm lao động trở thành lực lượng đối lập, nô dịch và thống trị con người.",
+          "Người lao động chủ động làm chủ quá trình và kết quả lao động.",
+          "Quá trình lao động trở thành phương thức phát triển tự do năng lực sáng tạo.",
+          "Sản phẩm lao động được người lao động sử dụng để phát triển toàn diện bản thân."
+        ],
+        answer: 0,
+        explanation: "Trong lao động bị tha hóa, sản phẩm và quá trình lao động trở thành lực lượng xa lạ, đối lập và nô dịch chính người lao động."
+      },
+      {
+        id: 612,
+        question: "Câu 612. Theo các nhà sáng lập chủ nghĩa Mác, nguyên nhân của hiện tượng tha hóa con người là gì?",
+        options: [
+          "Sự tồn tại của các quy luật tự nhiên.",
+          "Sự khác biệt về nhu cầu sinh học.",
+          "Chế độ tư hữu về tư liệu sản xuất.",
+          "Sự xuất hiện của ngôn ngữ và tư duy."
+        ],
+        answer: 2,
+        explanation: "Nguyên nhân sâu xa của hiện tượng tha hóa con người là chế độ tư hữu về tư liệu sản xuất."
+      },
+      {
+        id: 613,
+        question: "Câu 613. Theo giáo trình, hiện tượng tha hóa con người được đẩy lên cao nhất trong xã hội nào?",
+        options: [
+          "Xã hội chiếm hữu nô lệ.",
+          "Xã hội tư bản chủ nghĩa.",
+          "Xã hội cộng sản nguyên thủy.",
+          "Xã hội phong kiến."
+        ],
+        answer: 1,
+        explanation: "Hiện tượng tha hóa con người đạt đến mức độ cao nhất, phổ biến nhất trong xã hội tư bản chủ nghĩa."
+      },
+      {
+        id: 614,
+        question: "Câu 614. Người lao động chỉ làm việc một cách cưỡng bức để duy trì sự tồn tại thể xác, không được phát huy khả năng sáng tạo. Theo C. Mác, đây là biểu hiện của hiện tượng nào?",
+        options: [
+          "Lao động tự do.",
+          "Giải phóng năng lực sáng tạo của con người.",
+          "Lao động bị tha hóa.",
+          "Phát triển con người toàn diện."
+        ],
+        answer: 2,
+        explanation: "Lao động bị cưỡng bức chỉ để sinh tồn là biểu hiện rõ rệt của lao động bị tha hóa."
+      },
+      {
+        id: 615,
+        question: "Câu 615. Khi sản phẩm do người lao động tạo ra trở thành phương tiện trói buộc chính họ, điều đó phản ánh nội dung nào?",
+        options: [
+          "Sự đảo lộn quan hệ giữa con người với sản phẩm lao động trong hiện tượng tha hóa.",
+          "Sự làm chủ của người lao động đối với tư liệu sản xuất.",
+          "Sự giải phóng con người khỏi sự phụ thuộc vào vật phẩm lao động.",
+          "Sự thống nhất hoàn toàn lợi ích giữa người lao động và chủ sở hữu."
+        ],
+        answer: 0,
+        explanation: "Đó là sự đảo lộn quan hệ chủ thể – khách thể trong hiện tượng tha hóa lao động."
+      },
+      {
+        id: 616,
+        question: "Câu 616. Hậu quả của lao động bị tha hóa đối với sự phát triển con người là gì?",
+        options: [
+          "Làm cho mọi năng lực sáng tạo của con người được phát huy tự do.",
+          "Tạo điều kiện trực tiếp để con người phát triển toàn diện.",
+          "Làm cho con người phát triển phiến diện, không phát huy đầy đủ sức mạnh bản chất người.",
+          "Xóa bỏ sự phân hóa xã hội và sự lệ thuộc trong lao động."
+        ],
+        answer: 2,
+        explanation: "Tha hóa lao động làm méo mó, phiến diện con người, kìm hãm sự phát triển toàn diện các năng lực sáng tạo."
+      },
+      {
+        id: 617,
+        question: "Câu 617. Nội dung có ý nghĩa then chốt trong quá trình giải phóng con người theo chủ nghĩa Mác – Lênin là gì?",
+        options: [
+          "Khắc phục sự tha hóa, biến lao động sáng tạo thành chức năng thực sự của con người.",
+          "Chỉ hoàn thiện các chuẩn mực đạo đức cá nhân.",
+          "Chỉ mở rộng các quyền chính trị mà không cải biến điều kiện lao động.",
+          "Giải phóng con người khỏi mọi hoạt động lao động sản xuất."
+        ],
+        answer: 0,
+        explanation: "Khắc phục sự tha hóa lao động, biến lao động thành hoạt động tự do sáng tạo là khâu then chốt của sự nghiệp giải phóng con người."
+      },
+      {
+        id: 618,
+        question: "Câu 618. Điều kiện, tiền đề để giải phóng triệt để con người theo các nhà kinh điển của chủ nghĩa Mác – Lênin là gì?",
+        options: [
+          "Chỉ thay đổi các thiết chế chính trị, không cần phát triển sức sản xuất.",
+          "Chỉ nâng cao trình độ học vấn trong khi giữ nguyên mọi quan hệ sản xuất.",
+          "Chỉ phát triển kỹ thuật sản xuất mà không cải biến các quan hệ xã hội.",
+          "Xóa bỏ giai cấp, chế độ tư hữu tư nhân về tư liệu sản xuất và phát triển sức sản xuất đến trình độ rất cao."
+        ],
+        answer: 3,
+        explanation: "Giải phóng triệt để con người đòi hỏi xóa bỏ giai cấp, chế độ tư hữu tư liệu sản xuất đồng thời phát triển lực lượng sản xuất ở trình độ rất cao."
+      },
+      {
+        id: 619,
+        question: "Câu 619. Mục tiêu cuối cùng của tư tưởng giải phóng con người trong chủ nghĩa Mác – Lênin là gì?",
+        options: [
+          "Chỉ giải phóng các cá nhân có năng lực sáng tạo vượt trội.",
+          "Chỉ giải phóng con người khỏi khó khăn kinh tế trước mắt.",
+          "Giải phóng con người trên tất cả các phương diện của đời sống và ở các cấp độ cá nhân, giai cấp, dân tộc, nhân loại.",
+          "Chỉ giải phóng con người về mặt chính trị."
+        ],
+        answer: 2,
+        explanation: "Mục tiêu cuối cùng là giải phóng con người một cách toàn diện trên mọi phương diện và ở mọi cấp độ."
+      },
+      {
+        id: 620,
+        question: "Câu 620. Điền vào chỗ trống: “Sự phát triển tự do của mỗi người là điều kiện cho …”.",
+        options: [
+          "Sự phát triển của một bộ phận xã hội.",
+          "Sự phát triển tự do của tất cả mọi người.",
+          "Sự phát triển riêng biệt của từng cá nhân.",
+          "Sự tách rời của cá nhân khỏi cộng đồng."
+        ],
+        answer: 1,
+        explanation: "Tuyên ngôn của Đảng Cộng sản khẳng định: 'Sự phát triển tự do của mỗi người là điều kiện cho sự phát triển tự do của tất cả mọi người'."
+      },
+      {
+        id: 621,
+        question: "Câu 621. Theo triết học Mác – Lênin, cá nhân là gì?",
+        options: [
+          "Một cộng đồng người có cùng lợi ích kinh tế cơ bản.",
+          "Một thực thể sinh học tồn tại ngoài mọi quan hệ xã hội.",
+          "Con người cụ thể sống và hoạt động trong một xã hội xác định, mang tính riêng biệt về phương diện xã hội.",
+          "Một tập hợp các quan hệ xã hội không gắn với con người cụ thể."
+        ],
+        answer: 2,
+        explanation: "Cá nhân là con người cụ thể sống trong xã hội nhất định, mang những đặc điểm riêng biệt về mặt xã hội."
+      },
+      {
+        id: 622,
+        question: "Câu 622. Mối quan hệ giữa cá nhân và xã hội được hiểu như thế nào?",
+        options: [
+          "Là quan hệ một chiều, xã hội không chịu tác động của hoạt động cá nhân.",
+          "Là quan hệ trong đó cá nhân tồn tại hoàn toàn độc lập với xã hội.",
+          "Là quan hệ chỉ xuất hiện khi xã hội có sự phân chia giai cấp.",
+          "Là mối quan hệ tất yếu, là tiền đề và điều kiện tồn tại, phát triển của cả cá nhân lẫn xã hội."
+        ],
+        answer: 3,
+        explanation: "Cá nhân và xã hội thống nhất biện chứng, là tiền đề và điều kiện tồn tại, phát triển của nhau."
+      },
+      {
+        id: 623,
+        question: "Câu 623. Tính giai cấp của con người có đặc điểm gì?",
+        options: [
+          "Không phụ thuộc vào điều kiện kinh tế, chính trị và xã hội.",
+          "Đồng nhất với tính nhân loại trong mọi hoàn cảnh.",
+          "Là thuộc tính sinh học bẩm sinh và vĩnh viễn.",
+          "Mang tính lịch sử, gắn với sự tồn tại và biến đổi của xã hội có giai cấp."
+        ],
+        answer: 3,
+        explanation: "Tính giai cấp chỉ tồn tại trong xã hội có giai cấp, do đó nó mang tính lịch sử."
+      },
+      {
+        id: 624,
+        question: "Câu 624. Tính nhân loại của con người được biểu hiện chủ yếu ở đâu?",
+        options: [
+          "Những lợi ích riêng biệt của một quốc gia trong một thời kỳ.",
+          "Những giá trị, lợi ích, nhu cầu và chuẩn mực chung của cộng đồng nhân loại.",
+          "Những đặc quyền riêng của từng giai cấp thống trị.",
+          "Những đặc điểm tâm lý cá biệt của mỗi người."
+        ],
+        answer: 1,
+        explanation: "Tính nhân loại biểu hiện ở những giá trị, lợi ích, nhu cầu và chuẩn mực chung của toàn thể loài người."
+      },
+      {
+        id: 625,
+        question: "Câu 625. Ý nghĩa phương pháp luận của việc nghiên cứu quan hệ giữa cá nhân và xã hội là gì?",
+        options: [
+          "Đặt lợi ích cá nhân lên trên mọi lợi ích xã hội trong mọi trường hợp.",
+          "Tách hoạt động của cá nhân khỏi các điều kiện lịch sử cụ thể.",
+          "Chỉ đề cao lợi ích xã hội mà không quan tâm đến cá nhân.",
+          "Giải quyết hài hòa quan hệ cá nhân – xã hội, tránh tuyệt đối hóa một trong hai mặt."
+        ],
+        answer: 3,
+        explanation: "Cần kết hợp hài hòa lợi ích cá nhân và lợi ích xã hội, tránh chủ nghĩa cá nhân cực đoan hay tuyệt đối hóa tập thể."
+      },
+      {
+        id: 626,
+        question: "Câu 626. Theo triết học Mác – Lênin, quần chúng nhân dân được hiểu là gì?",
+        options: [
+          "Một nhóm cá nhân kiệt xuất có khả năng lãnh đạo xã hội.",
+          "Tập hợp mọi người cùng sinh sống trên một lãnh thổ, không cần có lợi ích hay mục tiêu chung.",
+          "Toàn bộ những người thuộc một giai cấp duy nhất trong xã hội.",
+          "Tập hợp đông đảo những người có chung lợi ích cơ bản, liên hiệp và hoạt động nhằm thực hiện mục tiêu của một thời kỳ lịch sử nhất định."
+        ],
+        answer: 3,
+        explanation: "Quần chúng nhân dân là tập hợp đông đảo những người có cùng lợi ích cơ bản, cùng hoạt động nhằm thực hiện mục tiêu lịch sử nhất định."
+      },
+      {
+        id: 627,
+        question: "Câu 627. Lực lượng căn bản, chủ chốt của quần chúng nhân dân là ai?",
+        options: [
+          "Những người có địa vị xã hội cao nhất.",
+          "Những người sở hữu nhiều tư liệu sản xuất nhất.",
+          "Những người nắm giữ quyền lực nhà nước.",
+          "Những người lao động sản xuất ra của cải vật chất và tinh thần."
+        ],
+        answer: 3,
+        explanation: "Lực lượng căn bản, đông đảo và chủ chốt của quần chúng nhân dân là những người lao động."
+      },
+      {
+        id: 628,
+        question: "Câu 628. Vì sao quần chúng nhân dân là một phạm trù lịch sử?",
+        options: [
+          "Vì thành phần của quần chúng nhân dân thay đổi theo điều kiện lịch sử – xã hội cụ thể.",
+          "Vì quần chúng nhân dân chỉ tồn tại trong xã hội hiện đại.",
+          "Vì quần chúng nhân dân được xác định duy nhất bằng số lượng dân cư.",
+          "Vì thành phần của quần chúng nhân dân không thay đổi qua các thời đại."
+        ],
+        answer: 0,
+        explanation: "Thành phần, giai cấp cấu thành quần chúng nhân dân biến đổi tùy theo từng thời kỳ lịch sử cụ thể."
+      },
+      {
+        id: 629,
+        question: "Câu 629. Ai là chủ thể sáng tạo chân chính và động lực phát triển của lịch sử theo triết học Mác – Lênin?",
+        options: [
+          "Quần chúng nhân dân.",
+          "Các lãnh tụ đứng ngoài phong trào quần chúng.",
+          "Các thiết chế nhà nước xét độc lập với hoạt động của con người.",
+          "Các lực lượng siêu nhiên."
+        ],
+        answer: 0,
+        explanation: "Triết học Mác – Lênin khẳng định quần chúng nhân dân là chủ thể sáng tạo chân chính, là động lực phát triển của lịch sử."
+      },
+      {
+        id: 630,
+        question: "Câu 630. Vai trò quyết định của quần chúng nhân dân trong lĩnh vực sản xuất vật chất thể hiện ở điểm nào?",
+        options: [
+          "Là lực lượng chỉ tham gia phân phối của cải mà không tham gia sản xuất.",
+          "Là yếu tố căn bản, quyết định của lực lượng sản xuất, trực tiếp tạo ra của cải vật chất cho xã hội.",
+          "Là lực lượng chỉ tiêu dùng sản phẩm do các nhà lãnh đạo tạo ra.",
+          "Là yếu tố phụ thuộc hoàn toàn vào công cụ sản xuất, không có khả năng sáng tạo."
+        ],
+        answer: 1,
+        explanation: "Quần chúng nhân dân trực tiếp lao động sản xuất ra của cải vật chất, nuôi sống và phát triển toàn xã hội."
+      },
+      {
+        id: 631,
+        question: "Câu 631. Theo triết học Mác – Lênin, lực lượng chủ yếu và quyết định thắng lợi của các cuộc cách mạng xã hội là ai?",
+        options: [
+          "Bộ máy quản lý của xã hội cũ.",
+          "Quần chúng nhân dân.",
+          "Các nhà tư tưởng không tham gia hoạt động thực tiễn.",
+          "Các cá nhân kiệt xuất xét riêng lẻ."
+        ],
+        answer: 1,
+        explanation: "Mọi cuộc cách mạng xã hội đều là sự nghiệp của quần chúng nhân dân và do quần chúng quyết định thắng lợi."
+      },
+      {
+        id: 632,
+        question: "Câu 632. Quần chúng nhân dân có vai trò gì trong đời sống văn hóa, tinh thần?",
+        options: [
+          "Chỉ sáng tạo của cải vật chất, không tham gia đời sống tinh thần.",
+          "Chỉ tiếp nhận thụ động những giá trị do các cá nhân kiệt xuất tạo ra.",
+          "Chỉ bảo tồn các giá trị cũ, không có khả năng sáng tạo giá trị mới.",
+          "Sáng tạo, cung cấp chất liệu thực tiễn, lưu giữ và truyền bá các giá trị văn hóa, tinh thần."
+        ],
+        answer: 3,
+        explanation: "Quần chúng nhân dân là người sáng tạo, lưu giữ, truyền bá và cung cấp chất liệu thực tiễn cho mọi giá trị văn hóa, tinh thần."
+      },
+      {
+        id: 633,
+        question: "Câu 633. Một trong những phẩm chất cơ bản của lãnh tụ theo triết học Mác – Lênin là gì?",
+        options: [
+          "Có địa vị xã hội cao do nguồn gốc xuất thân quyết định.",
+          "Có khả năng hành động độc lập mà không cần sự tín nhiệm của nhân dân.",
+          "Có quyền lực đủ lớn để thay thế vai trò sáng tạo của quần chúng.",
+          "Nhận thức đúng quy luật khách quan, gắn bó với nhân dân và có năng lực tổ chức phong trào quần chúng."
+        ],
+        answer: 3,
+        explanation: "Lãnh tụ phải có tri thức uyên bác, nắm bắt quy luật khách quan, gắn bó mật thiết với nhân dân và có tài tổ chức, tập hợp quần chúng."
+      },
+      {
+        id: 634,
+        question: "Câu 634. Mối quan hệ giữa quần chúng nhân dân và lãnh tụ được hiểu như thế nào?",
+        options: [
+          "Lãnh tụ quyết định toàn bộ lịch sử, quần chúng chỉ thực hiện mệnh lệnh.",
+          "Quần chúng nhân dân giữ vai trò quyết định; lãnh tụ có vai trò quan trọng trong định hướng và tổ chức phong trào.",
+          "Hai lực lượng hoạt động độc lập, không có quan hệ biện chứng.",
+          "Quần chúng nhân dân quyết định lịch sử nên không cần đến vai trò của lãnh tụ."
+        ],
+        answer: 1,
+        explanation: "Quần chúng nhân dân giữ vai trò quyết định, còn lãnh tụ đóng vai trò quan trọng trong việc định hướng, dẫn dắt và tổ chức phong trào."
+      },
+      {
+        id: 635,
+        question: "Câu 635. Việc tuyệt đối hóa vai trò của lãnh tụ và coi nhẹ quần chúng nhân dân có thể dẫn đến hậu quả nào?",
+        options: [
+          "Tệ sùng bái cá nhân, hạn chế tính năng động và sáng tạo của quần chúng.",
+          "Nâng cao vai trò chủ thể lịch sử của quần chúng nhân dân.",
+          "Tăng cường sự thống nhất biện chứng giữa cá nhân và xã hội.",
+          "Phát huy đầy đủ mọi sáng kiến của quần chúng."
+        ],
+        answer: 0,
+        explanation: "Tuyệt đối hóa vai trò lãnh tụ dẫn tới tệ sùng bái cá nhân, làm thui chột tính chủ động, sáng tạo của quần chúng nhân dân."
+      },
+      {
+        id: 636,
+        question: "Câu 636. Theo tư tưởng Hồ Chí Minh, giải phóng nhân dân lao động gắn liền với nhiệm vụ nào?",
+        options: [
+          "Giải phóng giai cấp và giải phóng dân tộc.",
+          "Giải phóng riêng một tầng lớp xã hội.",
+          "Chỉ nâng cao trình độ học vấn của người lao động.",
+          "Phát triển kinh tế tách rời nhiệm vụ giải phóng dân tộc."
+        ],
+        answer: 0,
+        explanation: "Trong tư tưởng Hồ Chí Minh, giải phóng nhân dân lao động gắn chặt với giải phóng giai cấp và giải phóng dân tộc."
+      },
+      {
+        id: 637,
+        question: "Câu 637. Theo tư tưởng Hồ Chí Minh, con người giữ vị trí nào trong sự nghiệp cách mạng?",
+        options: [
+          "Chỉ là phương tiện để thực hiện mục tiêu kinh tế.",
+          "Chỉ là động lực, không phải là mục tiêu của cách mạng.",
+          "Vừa là mục tiêu, vừa là động lực của cách mạng.",
+          "Chỉ là đối tượng thụ hưởng thành quả cách mạng."
+        ],
+        answer: 2,
+        explanation: "Hồ Chí Minh khẳng định con người vừa là mục tiêu, vừa là động lực của sự nghiệp cách mạng."
+      },
+      {
+        id: 638,
+        question: "Câu 638. Theo Hồ Chí Minh, con người phát triển toàn diện là con người như thế nào?",
+        options: [
+          "Chỉ cần có năng lực chuyên môn cao.",
+          "Có cả đức và tài, vừa hồng vừa chuyên, trong đó đức là gốc.",
+          "Chỉ cần có phẩm chất đạo đức, không cần năng lực chuyên môn.",
+          "Có tri thức lý luận nhưng không cần rèn luyện thực tiễn."
+        ],
+        answer: 1,
+        explanation: "Con người phát triển toàn diện theo Hồ Chí Minh là người có cả đức và tài, vừa hồng vừa chuyên, lấy đức làm gốc."
+      },
+      {
+        id: 639,
+        question: "Câu 639. Theo tư tưởng Hồ Chí Minh, muốn phát triển con người toàn diện cần thực hiện bằng phương thức nào?",
+        options: [
+          "Chỉ tiếp thu kiến thức thông qua giáo dục nhà trường.",
+          "Tu dưỡng, rèn luyện trong thực tiễn, kết hợp giáo dục với tự giáo dục.",
+          "Chỉ dựa vào sự hình thành tự phát của phẩm chất cá nhân.",
+          "Chỉ hoàn thiện các điều kiện vật chất mà không cần rèn luyện."
+        ],
+        answer: 1,
+        explanation: "Phải kết hợp giáo dục với tự giáo dục, thường xuyên tu dưỡng, rèn luyện trong hoạt động thực tiễn."
+      },
+      {
+        id: 640,
+        question: "Câu 640. Theo quan điểm được trình bày trong giáo trình, con người có vị trí như thế nào trong sự nghiệp đổi mới ở Việt Nam?",
+        options: [
+          "Là yếu tố phụ thuộc, chỉ có vai trò khi kinh tế đã phát triển hoàn chỉnh.",
+          "Là phương tiện để tăng trưởng kinh tế, không phải mục tiêu phát triển.",
+          "Ở vị trí trung tâm, vừa là mục tiêu, vừa là nguồn gốc và động lực của sự phát triển.",
+          "Là đối tượng thụ hưởng thụ động, không tham gia sáng tạo xã hội."
+        ],
+        answer: 2,
+        explanation: "Con người được đặt ở vị trí trung tâm của chiến lược phát triển kinh tế – xã hội, vừa là mục tiêu vừa là động lực của sự phát triển."
+      },
+      {
+        id: 641,
+        question: "Câu 641. Một trong những giải pháp phát huy vai trò con người trong sự nghiệp đổi mới ở Việt Nam là gì?",
+        options: [
+          "Chỉ đề cao lợi ích tập thể mà bỏ qua mọi lợi ích chính đáng của cá nhân.",
+          "Chỉ đầu tư công nghệ mà không quan tâm đến phát triển con người.",
+          "Kết hợp lợi ích vật chất với lợi ích tinh thần, chú trọng giáo dục và phát triển nguồn nhân lực.",
+          "Chỉ coi trọng lợi ích vật chất, xem nhẹ động lực tinh thần và đạo đức."
+        ],
+        answer: 2,
+        explanation: "Phát huy nhân tố con người cần kết hợp hài hòa lợi ích vật chất và tinh thần, ưu tiên giáo dục – đào tạo và phát triển nguồn nhân lực."
+      }
+    ];
+
+    // State
+    const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let flaggedQuestions = new Array(QUESTIONS.length).fill(false);
+    let isSubmitted = false;
+    let isStarted = EXAM_META.mode === 'luyen_tap';
+    let currentFilter = 'all';
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let remainingSeconds = EXAM_META.time_limit_min * 60;
+
+    // DOM refs
+    const els = {
+      examTitle: document.getElementById('examTitle'),
+      modeBadge: document.getElementById('modeBadge'),
+      subjectBadge: document.getElementById('subjectBadge'),
+      instantToggleWrap: document.getElementById('instantToggleWrap'),
+      instantToggle: document.getElementById('instantToggle'),
+      questionsList: document.getElementById('questionsList'),
+      desktopPalette: document.getElementById('desktopPalette'),
+      mobilePalette: document.getElementById('mobilePalette'),
+      desktopTimer: document.getElementById('desktopTimer'),
+      mobileTimer: document.getElementById('mobileTimer'),
+      desktopProgress: document.getElementById('desktopProgress'),
+      mobileProgress: document.getElementById('mobileProgress'),
+      progressBar: document.getElementById('progressBar'),
+      desktopSubmitBtn: document.getElementById('desktopSubmitBtn'),
+      mobileSubmitBtn: document.getElementById('mobileSubmitBtn'),
+      resultSummary: document.getElementById('resultSummary'),
+      finalScore: document.getElementById('finalScore'),
+      statCorrect: document.getElementById('statCorrect'),
+      statWrong: document.getElementById('statWrong'),
+      statUnanswered: document.getElementById('statUnanswered'),
+      statDuration: document.getElementById('statDuration'),
+      syncBadge: document.getElementById('syncBadge'),
+      retryBtn: document.getElementById('retryBtn'),
+      legendFlag: document.getElementById('legendFlag'),
+      startScreen: document.getElementById('startScreen'),
+      startExamTitle: document.getElementById('startExamTitle'),
+      startSubjectName: document.getElementById('startSubjectName'),
+      startTotalQ: document.getElementById('startTotalQ'),
+      startTimeLimit: document.getElementById('startTimeLimit'),
+      startExamBtn: document.getElementById('startExamBtn'),
+      paletteDrawer: document.getElementById('paletteDrawer'),
+      openDrawerBtn: document.getElementById('openDrawerBtn'),
+      closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+      drawerBackdrop: document.getElementById('drawerBackdrop'),
+      confirmModal: document.getElementById('confirmModal'),
+      confirmMessage: document.getElementById('confirmMessage'),
+      cancelSubmitBtn: document.getElementById('cancelSubmitBtn'),
+      confirmSubmitBtn: document.getElementById('confirmSubmitBtn'),
+    };
+
+    function formatTime(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const displaySec = EXAM_META.mode === 'luyen_tap' ? elapsedSeconds : remainingSeconds;
+      const text = formatTime(displaySec);
+      els.desktopTimer.textContent = text;
+      els.mobileTimer.textContent = text;
+
+      if (EXAM_META.mode === 'thi_thu') {
+        const timerEls = [els.desktopTimer, els.mobileTimer];
+        timerEls.forEach(el => {
+          el.classList.remove('text-[#4F46E5]', 'text-[#F59E0B]', 'text-[#EF4444]', 'animate-pulse');
+          if (remainingSeconds <= 60) {
+            el.classList.add('text-[#EF4444]', 'animate-pulse');
+          } else if (remainingSeconds <= 300) {
+            el.classList.add('text-[#F59E0B]');
+          } else {
+            el.classList.add('text-[#4F46E5]');
+          }
+        });
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (EXAM_META.mode === 'luyen_tap') {
+          elapsedSeconds++;
+          updateTimerUI();
+        } else {
+          remainingSeconds--;
+          updateTimerUI();
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            updateTimerUI();
+            clearInterval(timerInterval);
+            submitExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderKaTeX(targetEl) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(targetEl || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function shouldRevealExplanation(index) {
+      if (isSubmitted) return true;
+      if (EXAM_META.mode === 'luyen_tap' && els.instantToggle.checked && userAnswers[index] !== null) {
+        return true;
+      }
+      return false;
+    }
+
+    function renderQuestions() {
+      const html = QUESTIONS.map((q, idx) => {
+        const selected = userAnswers[idx];
+        const reveal = shouldRevealExplanation(idx);
+        const isCorrect = selected === q.answer;
+        const flagged = flaggedQuestions[idx];
+
+        let cardClass = 'bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 shadow-sm scroll-mt-24';
+        if (isSubmitted && currentFilter !== 'all') {
+          if (currentFilter === 'correct' && !(selected !== null && isCorrect)) cardClass += ' hidden';
+          if (currentFilter === 'wrong' && !(selected !== null && !isCorrect)) cardClass += ' hidden';
+          if (currentFilter === 'unanswered' && selected !== null) cardClass += ' hidden';
+        }
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          const isPicked = selected === optIdx;
+          const isAnswer = optIdx === q.answer;
+          let optStyle = 'border-[#E2E8F0] bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-[#0F172A]';
+          let badgeStyle = 'bg-slate-100 text-slate-700';
+
+          if (reveal) {
+            if (isAnswer) {
+              optStyle = 'border-[#10B981] bg-emerald-50 text-emerald-950 font-medium';
+              badgeStyle = 'bg-[#10B981] text-white';
+            } else if (isPicked && !isAnswer) {
+              optStyle = 'border-[#EF4444] bg-red-50 text-red-950 font-medium';
+              badgeStyle = 'bg-[#EF4444] text-white';
+            } else {
+              optStyle = 'border-[#E2E8F0] bg-slate-50/70 text-slate-500';
+            }
+          } else if (isPicked) {
+            optStyle = 'border-[#4F46E5] bg-indigo-50 text-indigo-950 font-medium';
+            badgeStyle = 'bg-[#4F46E5] text-white';
+          }
+
+          return `
+            <button
+              type="button"
+              data-q="${idx}"
+              data-opt="${optIdx}"
+              ${isSubmitted ? 'disabled' : ''}
+              class="option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ${optStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}"
+            >
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeStyle}">${OPTION_LABELS[optIdx]}</span>
+              <span class="text-sm sm:text-[15px] leading-relaxed pt-0.5">${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const flagBtnHtml = EXAM_META.mode === 'thi_thu' && !isSubmitted ? `
+          <button
+            type="button"
+            data-flag="${idx}"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition shrink-0 ${flagged ? 'bg-amber-50 border-[#F59E0B] text-amber-700' : 'bg-white border-[#E2E8F0] text-slate-500 hover:bg-slate-50'}"
+          >
+            <svg class="w-3.5 h-3.5" fill="${flagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5v14m0-14h11l-2 4 2 4H5"/>
+            </svg>
+            ${flagged ? 'Đã cắm cờ' : 'Cắm cờ'}
+          </button>
+        ` : '';
+
+        return `
+          <article id="q-card-${idx}" class="${cardClass}">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <h3 class="text-sm sm:text-base font-bold text-[#0F172A] leading-relaxed">${q.question}</h3>
+              ${flagBtnHtml}
+            </div>
+            <div class="space-y-2.5">${optionsHtml}</div>
+            <div class="explanation-box ${reveal ? 'explanation-open' : 'explanation-closed'}">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-[#E2E8F0] text-sm">
+                <p class="font-bold ${selected === q.answer ? 'text-[#10B981]' : (selected === null ? 'text-slate-600' : 'text-[#EF4444]')} mb-1">
+                  Đáp án đúng: ${OPTION_LABELS[q.answer]}
+                  ${selected === null ? '(Bạn chưa chọn đáp án)' : (selected === q.answer ? '— Chính xác!' : '— Chưa chính xác')}
+                </p>
+                <p class="text-slate-700 leading-relaxed"><strong>Giải thích:</strong> ${q.explanation}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      els.questionsList.innerHTML = html;
+      renderKaTeX(els.questionsList);
+    }
+
+    function updateProgressAndPalette() {
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const total = QUESTIONS.length;
+      els.desktopProgress.textContent = `${answeredCount}/${total}`;
+      els.mobileProgress.textContent = `${answeredCount}/${total}`;
+      els.progressBar.style.width = `${(answeredCount / total) * 100}%`;
+
+      const paletteHtml = QUESTIONS.map((q, idx) => {
+        const selected = userAnswers[idx];
+        const reveal = shouldRevealExplanation(idx);
+        const flagged = flaggedQuestions[idx];
+        let cls = 'bg-slate-50 border-[#E2E8F0] text-slate-600 hover:bg-slate-100';
+
+        if (reveal && selected !== null) {
+          cls = selected === q.answer
+            ? 'bg-[#10B981] border-[#10B981] text-white'
+            : 'bg-[#EF4444] border-[#EF4444] text-white';
+        } else if (flagged && !isSubmitted) {
+          cls = 'bg-[#F59E0B] border-[#F59E0B] text-white';
+        } else if (selected !== null) {
+          cls = 'bg-[#4F46E5] border-[#4F46E5] text-white';
+        }
+
+        return `
+          <button
+            type="button"
+            data-jump="${idx}"
+            class="palette-btn h-9 rounded-xl border text-xs font-bold flex items-center justify-center ${cls}"
+            title="Câu ${q.id}"
+          >${idx + 1}</button>
+        `;
+      }).join('');
+
+      els.desktopPalette.innerHTML = paletteHtml;
+      els.mobilePalette.innerHTML = paletteHtml;
+    }
+
+    function selectOption(qIdx, optIdx) {
+      if (isSubmitted) return;
+      userAnswers[qIdx] = optIdx;
+      renderSingleQuestion(qIdx);
+      updateProgressAndPalette();
+    }
+
+    function renderSingleQuestion(idx) {
+      const card = document.getElementById(`q-card-${idx}`);
+      if (!card) return;
+      const q = QUESTIONS[idx];
+      const selected = userAnswers[idx];
+      const reveal = shouldRevealExplanation(idx);
+
+      card.querySelectorAll('button[data-opt]').forEach(btn => {
+        const optIdx = Number(btn.getAttribute('data-opt'));
+        const isPicked = selected === optIdx;
+        const isAnswer = optIdx === q.answer;
+        const badge = btn.querySelector('span:first-child');
+
+        btn.className = 'option-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border ';
+        badge.className = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ';
+
+        if (reveal) {
+          if (isAnswer) {
+            btn.className += 'border-[#10B981] bg-emerald-50 text-emerald-950 font-medium cursor-pointer';
+            badge.className += 'bg-[#10B981] text-white';
+          } else if (isPicked && !isAnswer) {
+            btn.className += 'border-[#EF4444] bg-red-50 text-red-950 font-medium cursor-pointer';
+            badge.className += 'bg-[#EF4444] text-white';
+          } else {
+            btn.className += 'border-[#E2E8F0] bg-slate-50/70 text-slate-500 cursor-pointer';
+            badge.className += 'bg-slate-100 text-slate-700';
+          }
+        } else if (isPicked) {
+          btn.className += 'border-[#4F46E5] bg-indigo-50 text-indigo-950 font-medium cursor-pointer';
+          badge.className += 'bg-[#4F46E5] text-white';
+        } else {
+          btn.className += 'border-[#E2E8F0] bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-[#0F172A] cursor-pointer';
+          badge.className += 'bg-slate-100 text-slate-700';
+        }
+      });
+
+      const expBox = card.querySelector('.explanation-box');
+      if (expBox) {
+        expBox.className = `explanation-box ${reveal ? 'explanation-open' : 'explanation-closed'}`;
+        expBox.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-[#E2E8F0] text-sm">
+            <p class="font-bold ${selected === q.answer ? 'text-[#10B981]' : (selected === null ? 'text-slate-600' : 'text-[#EF4444]')} mb-1">
+              Đáp án đúng: ${OPTION_LABELS[q.answer]}
+              ${selected === null ? '(Bạn chưa chọn đáp án)' : (selected === q.answer ? '— Chính xác!' : '— Chưa chính xác')}
+            </p>
+            <p class="text-slate-700 leading-relaxed"><strong>Giải thích:</strong> ${q.explanation}</p>
+          </div>
+        `;
+        renderKaTeX(expBox);
+      }
+    }
+
+    function updateSyncBadge(status, message) {
+      if (status === 'success') {
+        els.syncBadge.className = 'mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        els.syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#10B981]"></span><span>${message}</span>`;
+      } else if (status === 'error') {
+        els.syncBadge.className = 'mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200';
+        els.syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#EF4444]"></span><span>${message}</span>`;
+      } else {
+        els.syncBadge.className = 'mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+        els.syncBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse"></span><span>${message}</span>`;
+      }
+    }
+
+    function syncScoreToExamHub(payload) {
+      updateSyncBadge('pending', 'Đang đồng bộ điểm lên Bảng xếp hạng...');
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'EXAM_SUBMIT', payload }, '*');
+      } else {
+        try {
+          const userRaw = localStorage.getItem('examhub_user');
+          const apiUrl = localStorage.getItem('examhub_api_url');
+          if (!userRaw || !apiUrl) {
+            updateSyncBadge('error', 'Vui lòng mở đề từ Web chính ExamHub để lưu điểm lên Bảng xếp hạng.');
+            return;
+          }
+          const user = JSON.parse(userRaw);
+          fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'submitScore', ...user, ...payload })
+          })
+            .then(res => res.json())
+            .then(() => updateSyncBadge('success', 'Đã đồng bộ điểm lên Bảng xếp hạng!'))
+            .catch(() => updateSyncBadge('error', 'Đồng bộ điểm thất bại. Vui lòng thử lại sau.'));
+        } catch (err) {
+          updateSyncBadge('error', 'Không thể đọc thông tin tài khoản để đồng bộ điểm.');
+        }
+      }
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'EXAM_SYNC_RESULT') {
+        if (event.data.success) {
+          updateSyncBadge('success', event.data.message || 'Đã đồng bộ điểm lên Bảng xếp hạng!');
+        } else {
+          updateSyncBadge('error', event.data.message || 'Đồng bộ điểm thất bại.');
+        }
+      }
+    });
+
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+
+      const totalQuestions = QUESTIONS.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === null) unansweredCount++;
+        else if (userAnswers[idx] === q.answer) correctCount++;
+        else wrongCount++;
+      });
+
+      const score = Number(((correctCount / totalQuestions) * 10).toFixed(2));
+      const durationSec = EXAM_META.mode === 'luyen_tap'
+        ? elapsedSeconds
+        : (EXAM_META.time_limit_min * 60) - remainingSeconds;
+
+      els.finalScore.textContent = score.toFixed(2);
+      els.statCorrect.textContent = correctCount;
+      els.statWrong.textContent = wrongCount;
+      els.statUnanswered.textContent = unansweredCount;
+      els.statDuration.textContent = formatTime(durationSec);
+      els.resultSummary.classList.remove('hidden');
+
+      if (EXAM_META.mode === 'luyen_tap') {
+        els.retryBtn.classList.remove('hidden');
+      }
+
+      els.desktopSubmitBtn.disabled = true;
+      els.mobileSubmitBtn.disabled = true;
+      els.desktopSubmitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      els.mobileSubmitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+      currentFilter = 'all';
+      renderQuestions();
+      updateProgressAndPalette();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (score >= 8.0 && typeof confetti === 'function') {
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      }
+
+      const payload = {
+        mode: EXAM_META.mode,
+        subject_id: EXAM_META.subject_id,
+        subject_name: EXAM_META.subject_name,
+        exam_id: EXAM_META.exam_id,
+        exam_title: EXAM_META.exam_title,
+        score: Number(score.toFixed(2)),
+        correct_count: correctCount,
+        total_questions: totalQuestions,
+        duration_sec: durationSec
+      };
+      syncScoreToExamHub(payload);
+    }
+
+    function handleSubmitClick() {
+      if (isSubmitted) return;
+      if (EXAM_META.mode === 'thi_thu') {
+        const unanswered = userAnswers.filter(a => a === null).length;
+        els.confirmMessage.textContent = unanswered > 0
+          ? `Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+          : 'Bạn đã hoàn thành tất cả câu hỏi. Xác nhận nộp bài?';
+        els.confirmModal.classList.remove('hidden');
+      } else {
+        submitExam();
+      }
+    }
+
+    function resetExam() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      flaggedQuestions = new Array(QUESTIONS.length).fill(false);
+      isSubmitted = false;
+      currentFilter = 'all';
+      elapsedSeconds = 0;
+      els.resultSummary.classList.add('hidden');
+      els.retryBtn.classList.add('hidden');
+      els.desktopSubmitBtn.disabled = false;
+      els.mobileSubmitBtn.disabled = false;
+      els.desktopSubmitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      els.mobileSubmitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      renderQuestions();
+      updateProgressAndPalette();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Event bindings
+    els.questionsList.addEventListener('click', (e) => {
+      const optBtn = e.target.closest('button[data-opt]');
+      if (optBtn) {
+        selectOption(Number(optBtn.dataset.q), Number(optBtn.dataset.opt));
+        return;
+      }
+      const flagBtn = e.target.closest('button[data-flag]');
+      if (flagBtn) {
+        const idx = Number(flagBtn.dataset.flag);
+        flaggedQuestions[idx] = !flaggedQuestions[idx];
+        renderQuestions();
+        updateProgressAndPalette();
+      }
+    });
+
+    const handleJump = (e) => {
+      const btn = e.target.closest('button[data-jump]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.jump);
+      const target = document.getElementById(`q-card-${idx}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        els.paletteDrawer.classList.add('hidden');
+      }
+    };
+    els.desktopPalette.addEventListener('click', handleJump);
+    els.mobilePalette.addEventListener('click', handleJump);
+
+    els.desktopSubmitBtn.addEventListener('click', handleSubmitClick);
+    els.mobileSubmitBtn.addEventListener('click', handleSubmitClick);
+    els.cancelSubmitBtn.addEventListener('click', () => els.confirmModal.classList.add('hidden'));
+    els.confirmSubmitBtn.addEventListener('click', () => {
+      els.confirmModal.classList.add('hidden');
+      submitExam();
+    });
+    els.retryBtn.addEventListener('click', resetExam);
+
+    els.instantToggle.addEventListener('change', () => {
+      renderQuestions();
+      updateProgressAndPalette();
+    });
+
+    els.openDrawerBtn.addEventListener('click', () => els.paletteDrawer.classList.remove('hidden'));
+    els.closeDrawerBtn.addEventListener('click', () => els.paletteDrawer.classList.add('hidden'));
+    els.drawerBackdrop.addEventListener('click', () => els.paletteDrawer.classList.add('hidden'));
+
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-[#E2E8F0] text-slate-700 hover:bg-slate-50';
+      });
+      btn.className = 'filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#4F46E5] text-white';
+      renderQuestions();
+    });
+
+    // Init
+    function init() {
+      els.examTitle.textContent = EXAM_META.exam_title;
+      els.subjectBadge.textContent = EXAM_META.subject_name;
+      els.modeBadge.textContent = EXAM_META.mode === 'luyen_tap' ? 'Luyện tập' : 'Thi thử';
+
+      if (EXAM_META.mode === 'thi_thu') {
+        els.instantToggleWrap.classList.add('hidden');
+        els.legendFlag.classList.remove('hidden');
+        els.startScreen.classList.remove('hidden');
+        els.startExamTitle.textContent = EXAM_META.exam_title;
+        els.startSubjectName.textContent = `Môn học: ${EXAM_META.subject_name}`;
+        els.startTotalQ.textContent = `${QUESTIONS.length} câu`;
+        els.startTimeLimit.textContent = `${EXAM_META.time_limit_min} phút`;
+        els.startExamBtn.addEventListener('click', () => {
+          isStarted = true;
+          els.startScreen.classList.add('hidden');
+          startTimer();
+        });
+      } else {
+        startTimer();
+      }
+
+      renderQuestions();
+      updateProgressAndPalette();
+    }
+
+    init();
+  </script>
+</body>
+</html>
